@@ -5,7 +5,9 @@
 - [Setup](#setup)
 - [Usage](#usage)
 - [API Requests](#api-requests)
-- [Integration tests](#integration-tests)
+- [Tests](#tests)
+  - [Integration tests](#integration-tests)
+  - [E2E tests](#e2e-tests)
 
 
 ## About
@@ -41,19 +43,21 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 
 - Install dependencies
   ```bash
-  cd ./gpu-manager && npm install
+  npm install
   ```
 
 - Setup the `/gpu-manager/.env` file with the following variables
   ```conf
-  MONGODB_URI=<mongodb_uri>
+  MONGODB_URI=<your_mongodb_uri>
   TEST_MONGODB_URI=<test_mongodb_uri>
+  E2E_MONGODB_URI=<e2e_testing_mongodb_uri>
   ```
 
 
 ## Usage
 
 ### Development mode
+
 - Start the app (supports hot reload)
   ```bash
   npm run dev
@@ -75,8 +79,32 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 
 - Web UI: http://localhost:3000
 
+### Test mode
+
+**These modes uses the test databases from your `.env` file.**
+
+- Test mode for integration tests
+  ```bash
+  npm run start:test
+
+  #OR
+
+  npm run dev:test
+  ```
+
+- Test mode for E2E testing
+  ```bash
+  npm run start:e2e
+
+  #OR
+
+  npm run dev:e2e
+  ```
+
 
 ## API requests
+
+### CRUD operations
 
 - Fetch all available cards
   ```bash
@@ -109,8 +137,17 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
   curl -X DELETE http://localhost:3000/api/gpus/<id>
   ```
 
+### Testing mode
 
-## Integration tests
+- **Use with caution**: reset the database data
+  ```bash
+  curl -X POST http://localhost:3000/api/tests/reset
+  ```
+
+
+## Tests
+
+### Integration tests
 
 - Start the app in testing mode
   
@@ -132,4 +169,21 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 - Run a single test suite
   ```bash
   npm run test -- ./tests/integration/get_route.test.ts
+  ```
+
+### E2E tests
+
+- Install the Playwright dependencies
+  ```bash
+  npx playwright install
+  ```
+
+- Run the test suites in CLI mode
+  ```bash
+  npm run e2e
+  ```
+
+- Run in UI mode
+  ```bash
+  npm run e2e:ui
   ```
