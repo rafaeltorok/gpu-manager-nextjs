@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "dev:test": "TEST=true next dev",
+    "dev:e2e": "E2E=true next dev",
     "build": "next build",
     "start": "next start",
     "start:test": "TEST=true next start",
+    "start:e2e": "E2E=true next start",
     "lint": "eslint",
     "test": "TEST=true vitest run --maxWorkers=1",
     "e2e": "npx playwright test",
