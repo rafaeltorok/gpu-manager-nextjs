@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
+import connectToDatabase from "@/lib/mongodb";
 
 // Mongoose model
 import Gpu from "@/lib/models/gpu";
 
 // Fetch all graphics cards from the database
 export async function GET() {
+  // Connect to the MongoDB database
+  await connectToDatabase();
+
   const response = await Gpu.find();
   return NextResponse.json(response.map((g) => g.toJSON()));
 }
@@ -12,6 +16,9 @@ export async function GET() {
 // Add a new graphics card
 export async function POST(request: Request) {
   try {
+    // Connect to the MongoDB database
+    await connectToDatabase();
+    
     // Get the data from the request body
     const body = await request.json();
     const inputData = { ...body };

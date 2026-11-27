@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import connectToDatabase from "@/lib/mongodb";
 
 // Mongoose
 import mongoose from "mongoose";
@@ -15,6 +16,9 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
+
+  // Connect to the MongoDB database
+  await connectToDatabase();
 
   // Check if the id is a valid MongoDB object id
   const checkId = validateId(id);
@@ -43,6 +47,9 @@ export async function PATCH(
   try {
     // Get the id from the url
     const { id } = await params;
+
+    // Connect to the MongoDB database
+    await connectToDatabase();
 
     // Check if the id is a valid MongoDB object id
     const checkId = validateId(id);
@@ -82,6 +89,9 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
+
+    // Connect to the MongoDB database
+    await connectToDatabase();
 
     // Check if the id is a valid MongoDB object id
     const checkId = validateId(id);
