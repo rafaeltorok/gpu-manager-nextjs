@@ -11,7 +11,7 @@ import type { GpuType } from "@/types/gpu";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "GPUs | GPUs Manager",
+  title: "GPUs | GPU Manager",
 };
 
 export default async function Page(props: {
