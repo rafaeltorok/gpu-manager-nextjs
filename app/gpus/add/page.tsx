@@ -5,7 +5,7 @@ import AddForm from "@/components/add/AddForm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Add new | GPUs Manager",
+  title: "Add new graphics card | GPU Manager",
 };
 
 // Server component
