@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   try {
     // Connect to the MongoDB database
     await connectToDatabase();
-    
+
     // Get the data from the request body
     const body = await request.json();
     const inputData = { ...body };

@@ -20,7 +20,10 @@ export async function POST() {
       return new Response(null, { status: 204 });
     } else {
       // Send a response status code
-      return NextResponse.json({ error: "Route available only during test mode"}, { status: 404 });
+      return NextResponse.json(
+        { error: "Route available only during test mode" },
+        { status: 404 },
+      );
     }
   } catch (err: unknown) {
     if (err instanceof Error) {
