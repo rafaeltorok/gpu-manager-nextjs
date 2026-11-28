@@ -10,6 +10,11 @@ export default async function connectToDatabase() {
     MONGODB_URI = process.env.TEST_MONGODB_URI;
   }
 
+  // For running E2E tests
+  if (process.env.E2E === "true") {
+    MONGODB_URI = process.env.E2E_MONGODB_URI;
+  }
+
   // Check if it is already connected
   if (mongoose.connection.readyState === mongoose.STATES.connected) {
     return;

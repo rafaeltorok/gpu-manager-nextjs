@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "GPUs Manager",
+  title: "GPU Manager",
 };
 
 export default function Home() {
@@ -30,7 +31,12 @@ export default function Home() {
 
         <footer>
           <p>
-            <em className="text-gray-500">Developed by Rafael G. Torok. 2026.</em>
+            <em className="text-gray-500">
+              Developed by Rafael G. Torok (2026).{" "}
+              <Link target="_blank" href={"https://github.com/rafaeltorok"}>
+                Github profile⇗
+              </Link>
+            </em>
           </p>
         </footer>
       </main>

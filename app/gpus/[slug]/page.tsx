@@ -25,11 +25,11 @@ export async function generateMetadata({
 
   if (gpu) {
     return {
-      title: `${gpu.model} | GPUs Manager`,
+      title: `${gpu.model} | GPU Manager`,
     };
   } else {
     return {
-      title: "GPUs Manager",
+      title: "GPU Manager",
     };
   }
 }
