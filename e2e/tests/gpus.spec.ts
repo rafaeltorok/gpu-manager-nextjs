@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { sampleData } from "./data/sampleData";
+import { sampleData } from "../data/sampleData";
 
 // Tests
 test.describe("testing the GPU list page", () => {

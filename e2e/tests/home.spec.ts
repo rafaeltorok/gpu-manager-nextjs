@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
-import { sampleData } from "./data/sampleData";
+import { sampleData } from "../data/sampleData";
 
 // Helper functions
 async function assertNavBarVisible(page: Page) {
