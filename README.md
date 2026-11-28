@@ -8,6 +8,7 @@
 - [Tests](#tests)
   - [Integration tests](#integration-tests)
   - [E2E tests](#e2e-tests)
+- [Workflows](#workflows)
 
 
 ## About
@@ -186,4 +187,14 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 - Run in UI mode
   ```bash
   npm run e2e:ui
+  ```
+
+
+## Workflows
+
+You can test the Github actions workflows locally by using the [act↗](https://github.com/nektos/act) tool.
+
+- Running the E2E Playwright workflow
+  ```bash
+  act push -W ./.github/workflows/playwright.yml -s E2E_MONGODB_URI="<your_mongodb_test_uri" --pull=false
   ```

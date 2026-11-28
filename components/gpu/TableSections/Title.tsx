@@ -15,6 +15,7 @@ export default function Title({
 }: TitleProps) {
   return (
     <div
+      aria-label="Data table title"
       className={`
         bg-black/25
         p-5
