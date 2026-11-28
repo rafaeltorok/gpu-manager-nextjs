@@ -10,20 +10,9 @@ import { assertDataRow } from "../../test-utils/assertDataTable";
 import { navigateToGpuPage } from "../../test-utils/navigateToGpuPage";
 
 // Helper functions
-async function editClockField(page: Page, field: string, value: number) {
-  // Get all of the table's rows
-  const dataRows = page.locator("[aria-label='Data table row']");
-
-  // Get the clock speed row to be edited
-  const currentRow = dataRows.filter({
-    has: page
-      .locator("div[aria-label='Data table row label']")
-      .getByText(field, { exact: true }),
-  });
-
-  // Modify the clock clock value
-  await currentRow.getByRole("spinbutton", { name: field }).clear();
-  await currentRow.getByRole("spinbutton", { name: field }).fill(String(value));
+async function editClockField(page: Page, label: string, value: number) {
+  const input = page.getByRole("spinbutton", { name: label });
+  await input.fill(String(value));
 }
 
 // Tests
@@ -53,38 +42,14 @@ test.describe("testing the override mode", () => {
     // Activate the Override mode
     await page.getByRole("button", { name: /override clock/i }).click();
 
-    // Get all of the table's rows
-    const dataRows = page.locator("[aria-label='Data table row']");
-
-    // Get the Base Clock row
-    let currentRow = dataRows.filter({
-      has: page
-        .locator("div[aria-label='Data table row label']")
-        .getByText("Base Clock", { exact: true }),
-    });
-
     // Assert there is no input field for the Base clock row
-    expect(currentRow.getByRole("spinbutton", { name: "Base Clock" })).not.toBeVisible();
-
-    // Get the Boost clock row
-    currentRow = dataRows.filter({
-      has: page
-        .locator("div[aria-label='Data table row label']")
-        .getByText("Boost Clock", { exact: true }),
-    });
+    await expect(page.getByRole("spinbutton", { name: "Base Clock" })).not.toBeVisible();
 
     // Assert there is an input field for the Boost clock row
-    expect(currentRow.getByRole("spinbutton", { name: "Boost Clock" })).toBeVisible();
-
-    // Get the Memory clock row
-    currentRow = dataRows.filter({
-      has: page
-        .locator("div[aria-label='Data table row label']")
-        .getByText("Memory Clock", { exact: true }),
-    });
+    await expect(page.getByRole("spinbutton", { name: "Boost Clock" })).toBeVisible();
 
     // Assert there is an input field for the Memory clock row
-    expect(currentRow.getByRole("spinbutton", { name: "Memory Clock" })).toBeVisible();
+    await expect(page.getByRole("spinbutton", { name: "Memory Clock" })).toBeVisible();
   });
 
   test("modifying the clock speeds should reflect on the theoretical performance value", async ({ page }) => {
