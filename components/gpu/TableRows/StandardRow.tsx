@@ -12,6 +12,7 @@ interface ComponentProps {
   originalData: GpuType;
   name: keyof GpuType;
   setData: (gpuData: GpuType) => void;
+  step?: number;
 }
 
 // Client component
@@ -24,6 +25,7 @@ export default function StandardRow({
   originalData,
   name,
   setData,
+  step,
 }: ComponentProps) {
   return (
     <>
@@ -49,8 +51,9 @@ export default function StandardRow({
                   id="vram"
                   className="bg-black/50 text-white border-[inset] w-1/2"
                   name="vram"
-                  value={originalData["vram"] || ""}
+                  defaultValue={originalData["vram"] || ""}
                   type="number"
+                  step="0.001"
                   onChange={(e) => {
                     if (
                       Number(e.target.value) < 0 ||
@@ -83,8 +86,9 @@ export default function StandardRow({
                   id={name}
                   className="w-full bg-black/50 text-white border-[inset]"
                   name={name}
-                  value={originalData[name] || ""}
+                  defaultValue={originalData[name] || ""}
                   type="number"
+                  step={step || 1}
                   onChange={(e) => {
                     if (
                       Number(e.target.value) < 0 ||

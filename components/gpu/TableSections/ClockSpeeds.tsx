@@ -29,8 +29,8 @@ export default function ClockSpeeds({
         gpuClass={gpuClass}
         editMode={editMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="baseclock"
+        setData={setGpuData}
       />
       <StandardRow
         header="Boost Clock"
@@ -39,8 +39,8 @@ export default function ClockSpeeds({
         editMode={editMode}
         overrideMode={overrideMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="boostclock"
+        setData={setGpuData}
       />
       <StandardRow
         header="Memory Clock"
@@ -49,8 +49,9 @@ export default function ClockSpeeds({
         editMode={editMode}
         overrideMode={overrideMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="memclock"
+        setData={setGpuData}
+        step={0.001}
       />
     </div>
   );

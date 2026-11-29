@@ -31,8 +31,8 @@ export default function Specifications({
         gpuClass={gpuClass}
         editMode={editMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="cores"
+        setData={setGpuData}
       />
       <StandardRow
         header="TMUs"
@@ -40,8 +40,8 @@ export default function Specifications({
         gpuClass={gpuClass}
         editMode={editMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="tmus"
+        setData={setGpuData}
       />
       <StandardRow
         header="ROPs"
@@ -49,8 +49,8 @@ export default function Specifications({
         gpuClass={gpuClass}
         editMode={editMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="rops"
+        setData={setGpuData}
       />
       <StandardRow
         header="VRAM"
@@ -58,8 +58,9 @@ export default function Specifications({
         gpuClass={gpuClass}
         editMode={editMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="vram"
+        setData={setGpuData}
+        step={0.001}
       />
       <StandardRow
         header="Bus Width"
@@ -67,8 +68,8 @@ export default function Specifications({
         gpuClass={gpuClass}
         editMode={editMode}
         originalData={gpuData}
-        setData={setGpuData}
         name="bus"
+        setData={setGpuData}
       />
     </div>
   );
