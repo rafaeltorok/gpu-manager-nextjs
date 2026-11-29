@@ -38,21 +38,31 @@ test.describe("testing the override mode", () => {
     await navigateToGpuPage(page, gpu);
   });
 
-  test("should render input fields during the override mode", async ({ page }) => {
+  test("should render input fields during the override mode", async ({
+    page,
+  }) => {
     // Activate the Override mode
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Assert there is no input field for the Base clock row
-    await expect(page.getByRole("spinbutton", { name: "Base Clock" })).not.toBeVisible();
+    await expect(
+      page.getByRole("spinbutton", { name: "Base Clock" }),
+    ).not.toBeVisible();
 
     // Assert there is an input field for the Boost clock row
-    await expect(page.getByRole("spinbutton", { name: "Boost Clock" })).toBeVisible();
+    await expect(
+      page.getByRole("spinbutton", { name: "Boost Clock" }),
+    ).toBeVisible();
 
     // Assert there is an input field for the Memory clock row
-    await expect(page.getByRole("spinbutton", { name: "Memory Clock" })).toBeVisible();
+    await expect(
+      page.getByRole("spinbutton", { name: "Memory Clock" }),
+    ).toBeVisible();
   });
 
-  test("modifying the clock speeds should reflect on the theoretical performance value", async ({ page }) => {
+  test("modifying the clock speeds should reflect on the theoretical performance value", async ({
+    page,
+  }) => {
     const gpu = sampleData[0];
     const coreOverclock = 1965;
     const memOverclock = 16;
@@ -71,7 +81,11 @@ test.describe("testing the override mode", () => {
 
     // Calculate the new performance with the modified values
     const newPerformance = calculatePerformance({
-      ...gpu, id: "1", gpuline: "", boostclock: coreOverclock, memclock: memOverclock
+      ...gpu,
+      id: "1",
+      gpuline: "",
+      boostclock: coreOverclock,
+      memclock: memOverclock,
     });
 
     // Assert the theoretical performance fields have been updated
@@ -81,7 +95,9 @@ test.describe("testing the override mode", () => {
     await assertDataRow(page, "Bandwidth", newPerformance[3]);
   });
 
-  test("inserting an invalid value should display the performance results as N/A", async ({ page }) => {
+  test("inserting an invalid value should display the performance results as N/A", async ({
+    page,
+  }) => {
     // Activate the Override mode
     await page.getByRole("button", { name: /override clock/i }).click();
 
@@ -101,7 +117,9 @@ test.describe("testing the override mode", () => {
     await assertDataRow(page, "Bandwidth", "N/A");
   });
 
-  test("the Reset button should return both clock speeds to their original values", async ({ page }) => {
+  test("the Reset button should return both clock speeds to their original values", async ({
+    page,
+  }) => {
     const gpu = sampleData[0];
     const coreOverclock = 1965;
     const memOverclock = 16;
@@ -131,7 +149,9 @@ test.describe("testing the override mode", () => {
     await assertDataRow(page, "Memory Clock", `${gpu.memclock} Gbps effective`);
   });
 
-  test("the Override mode should not modify the database data", async ({ page }) => {
+  test("the Override mode should not modify the database data", async ({
+    page,
+  }) => {
     const gpu = sampleData[0];
     const coreOverclock = 1965;
     const memOverclock = 16;

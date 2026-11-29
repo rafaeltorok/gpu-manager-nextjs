@@ -30,7 +30,11 @@ test.describe("testing the GPU list page", () => {
         const gpu = sampleData[i];
 
         // Assert the visibility by the full model name
-        await expect(page.getByRole("link", { name: `${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}` })).toBeVisible();
+        await expect(
+          page.getByRole("link", {
+            name: `${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}`,
+          }),
+        ).toBeVisible();
       }
     });
 
@@ -48,7 +52,9 @@ test.describe("testing the GPU list page", () => {
       ).toBeVisible();
     });
 
-    test("the return button should go back to the list page", async ({ page }) => {
+    test("the return button should go back to the list page", async ({
+      page,
+    }) => {
       // Click on a graphics card
       await page.getByRole("link", { name: "NVIDIA GeForce RTX 3060" }).click();
 
@@ -66,9 +72,15 @@ test.describe("testing the GPU list page", () => {
 
       // Assert it has returned to the list view
       await expect(page).toHaveTitle(/gpus | gpu manager/i);
+      await expect(
+        page.getByRole("link", { name: "NVIDIA GeForce RTX 3060" }),
+      ).toBeVisible();
     });
 
-    test("should display a message when there are no cards available", async ({ page, request }) => {
+    test("should display a message when there are no cards available", async ({
+      page,
+      request,
+    }) => {
       // Remove all cards from the database
       const resetResponse = await request.post("/api/tests/reset");
       expect(resetResponse.ok()).toBeTruthy();
@@ -77,7 +89,9 @@ test.describe("testing the GPU list page", () => {
       await page.goto("/gpus");
 
       // Assert a proper message is being displayed
-      await expect(page.getByRole("heading", { name: /no graphics cards are available/i })).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: /no graphics cards are available/i }),
+      ).toBeVisible();
     });
   });
 });
