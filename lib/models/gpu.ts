@@ -51,16 +51,28 @@ const gpuSchema = new Schema<GpuType>({
     type: Number,
     required: [true, "Cores count is required"],
     min: [1, "Cores must be at least 1"],
+    validate: {
+      validator: Number.isInteger,
+      message: "Cores must be an integer value",
+    },
   },
   tmus: {
     type: Number,
     required: [true, "TMUs count is required"],
     min: [1, "TMUs must be at least 1"],
+    validate: {
+      validator: Number.isInteger,
+      message: "TMUs must be an integer value",
+    },
   },
   rops: {
     type: Number,
     required: [true, "ROPs count is required"],
     min: [1, "ROPs must be at least 1"],
+    validate: {
+      validator: Number.isInteger,
+      message: "ROPs must be an integer value",
+    },
   },
   vram: {
     type: Number,
@@ -71,6 +83,10 @@ const gpuSchema = new Schema<GpuType>({
     type: Number,
     required: [true, "Bus width is required"],
     min: [1, "Bus width must be at least 1"],
+    validate: {
+      validator: Number.isInteger,
+      message: "Bus width must be an integer value",
+    },
   },
   memtype: {
     type: String,
@@ -85,11 +101,19 @@ const gpuSchema = new Schema<GpuType>({
     type: Number,
     required: [true, "Base clock is required"],
     min: [1, "Base clock must be at least 1"],
+    validate: {
+      validator: Number.isInteger,
+      message: "Base clock speed must be an integer value",
+    },
   },
   boostclock: {
     type: Number,
     required: [true, "Boost clock is required"],
     min: [1, "Boost clock must be at least 1"],
+    validate: {
+      validator: Number.isInteger,
+      message: "Boost clock speed must be an integer value",
+    },
   },
   memclock: {
     type: Number,
