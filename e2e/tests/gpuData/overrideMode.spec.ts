@@ -65,10 +65,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editInputField(page, "Boost Clock", coreOverclock);
+    await editInputField(page, "Boost Clock", String(coreOverclock));
 
     // Modify the Memory clock value
-    await editInputField(page, "Memory Clock", memOverclock);
+    await editInputField(page, "Memory Clock", String(memOverclock));
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
@@ -96,10 +96,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editInputField(page, "Boost Clock", 0);
+    await editInputField(page, "Boost Clock", "0");
 
     // Modify the Memory clock value
-    await editInputField(page, "Memory Clock", 0);
+    await editInputField(page, "Memory Clock", "0");
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
@@ -122,10 +122,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editInputField(page, "Boost Clock", coreOverclock);
+    await editInputField(page, "Boost Clock", String(coreOverclock));
 
     // Modify the Memory clock value
-    await editInputField(page, "Memory Clock", memOverclock);
+    await editInputField(page, "Memory Clock", String(memOverclock));
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
@@ -154,10 +154,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editInputField(page, "Boost Clock", coreOverclock);
+    await editInputField(page, "Boost Clock", String(coreOverclock));
 
     // Modify the Memory clock value
-    await editInputField(page, "Memory Clock", memOverclock);
+    await editInputField(page, "Memory Clock", String(memOverclock));
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
