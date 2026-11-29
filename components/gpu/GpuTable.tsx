@@ -79,20 +79,22 @@ export default function GpuTable({
   // Handles keyboard navigation
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      // Left arrow key
-      if (event.key === "ArrowLeft" && previous && !openModal) {
-        router.push(`/gpus/${previous.slug}`);
-      }
+      if (!openModal && !overrideMode && !editMode) {
+        // Left arrow key
+        if (event.key === "ArrowLeft" && previous) {
+          router.push(`/gpus/${previous.slug}`);
+        }
 
-      // Right arrow key
-      if (event.key === "ArrowRight" && next && !openModal) {
-        router.push(`/gpus/${next.slug}`);
+        // Right arrow key
+        if (event.key === "ArrowRight" && next) {
+          router.push(`/gpus/${next.slug}`);
+        }
       }
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [previous, next, router, openModal]);
+  }, [previous, next, router, openModal, overrideMode, editMode]);
 
   // Handles displaying validation errors on the dialog component
   useEffect(() => {
@@ -125,14 +127,16 @@ export default function GpuTable({
   // Handles the Touch screen swipe to change the page
   const swipeHandler = useSwipeable({
     onSwiped: (eventData: SwipeEventData) => {
-      // Previous page
-      if (eventData.dir === "Right" && previous && !openModal) {
-        router.push(`/gpus/${previous.slug}`);
-      }
+      if (!openModal && !overrideMode && !editMode) {
+        // Previous page
+        if (eventData.dir === "Right" && previous) {
+          router.push(`/gpus/${previous.slug}`);
+        }
 
-      // Next page
-      if (eventData.dir === "Left" && next && !openModal) {
-        router.push(`/gpus/${next.slug}`);
+        // Next page
+        if (eventData.dir === "Left" && next) {
+          router.push(`/gpus/${next.slug}`);
+        }
       }
     },
     delta: 50, // Define the min amount of pixels before a swipe is registered

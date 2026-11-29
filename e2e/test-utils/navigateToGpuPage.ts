@@ -11,7 +11,11 @@ export async function navigateToGpuPage(page: Page, gpu: NewGpu) {
   await page.goto(`/gpus/${slug}`);
 
   // Assert the full model name is correct
-  await expect(page.locator("div[aria-label='Data table title']")
-    .getByText(`${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}`, { exact: true }))
-    .toBeVisible();
+  await expect(
+    page
+      .locator("div[aria-label='Data table title']")
+      .getByText(`${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}`, {
+        exact: true,
+      }),
+  ).toBeVisible();
 }
