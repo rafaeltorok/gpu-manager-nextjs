@@ -38,10 +38,18 @@ export async function assertGpuData(page: Page, gpu: NewGpu) {
   // Assert the clock speeds rows are correct
   await assertDataRow(page, "Base Clock", String(`${gpu.baseclock} MHz`));
   await assertDataRow(page, "Boost Clock", String(`${gpu.boostclock} MHz`));
-  await assertDataRow(page, "Memory Clock", String(`${gpu.memclock} Gbps effective`));
+  await assertDataRow(
+    page,
+    "Memory Clock",
+    String(`${gpu.memclock} Gbps effective`),
+  );
 
   // Assert the theoretical performance rows are correct
-  const performance = calculatePerformance({ id: "1", gpuline: gpu.gpuline || "", ...gpu });
+  const performance = calculatePerformance({
+    id: "1",
+    gpuline: gpu.gpuline || "",
+    ...gpu,
+  });
   await assertDataRow(page, "FP32(float)", performance[0]);
   await assertDataRow(page, "Texture Rate", performance[1]);
   await assertDataRow(page, "Pixel Rate", performance[2]);

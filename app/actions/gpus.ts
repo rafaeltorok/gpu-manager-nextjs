@@ -54,17 +54,21 @@ const FormSchema = z.object({
     .min(3, "Manufacturer name must be at least 3 chars long."),
   gpuline: z.string().default(""),
   model: z.string().min(3, "Model must be at least 3 chars long."),
-  cores: z.coerce.number()
+  cores: z.coerce
+    .number()
     .gt(0, { message: "Cores must be greater than 0" })
     .int({ message: "Cores must be an integer value" }),
-  tmus: z.coerce.number()
+  tmus: z.coerce
+    .number()
     .gt(0, { message: "TMUs must be greater than 0" })
     .int({ message: "TMUs must be an integer value" }),
-  rops: z.coerce.number()
+  rops: z.coerce
+    .number()
     .gt(0, { message: "ROPs must be greater than 0" })
     .int({ message: "ROPs must be an integer value" }),
   vram: z.coerce.number().gt(0, { message: "VRAM must be greater than 0" }),
-  bus: z.coerce.number()
+  bus: z.coerce
+    .number()
     .gt(0, { message: "Bus width must be greater than 0" })
     .int({ message: "Bus width must be an integer value" }),
   memtype: z.string().min(3, "Memory type must be at least 3 chars long."),

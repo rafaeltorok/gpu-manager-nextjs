@@ -12,9 +12,7 @@ import editInputField from "@/e2e/test-utils/editInputField";
 
 // Confirm an input field is rendered on a certain row during the Edit mode
 async function assertInputFieldPresent(page: Page, label: string) {
-  await expect(
-    page.getByRole("spinbutton", { name: label }),
-  ).toBeVisible();
+  await expect(page.getByRole("spinbutton", { name: label })).toBeVisible();
 }
 
 // Tests
@@ -53,16 +51,14 @@ test.describe("testing the edit mode", () => {
       await assertInputFieldPresent(page, "TMUs");
       await assertInputFieldPresent(page, "ROPs");
       await assertInputFieldPresent(page, "VRAM");
-      await expect(page.locator('#memtype')).toBeVisible();
+      await expect(page.locator("#memtype")).toBeVisible();
       await assertInputFieldPresent(page, "Bus Width");
       await assertInputFieldPresent(page, "Base Clock");
       await assertInputFieldPresent(page, "Boost Clock");
       await assertInputFieldPresent(page, "Memory Clock");
     });
 
-    test("the Edit mode should update the database data", async ({
-      page,
-    }) => {
+    test("the Edit mode should update the database data", async ({ page }) => {
       const gpu = sampleData[0];
       const newCoresCount = 3840;
 
@@ -81,9 +77,7 @@ test.describe("testing the edit mode", () => {
       await assertDataRow(page, "Cores", String(newCoresCount));
     });
 
-    test("the Cancel button should not save any changes", async ({
-      page,
-    }) => {
+    test("the Cancel button should not save any changes", async ({ page }) => {
       const gpu = sampleData[0];
       const cores = 3840;
 
@@ -190,11 +184,9 @@ test.describe("testing the edit mode", () => {
       await assertDataRow(page, "Bandwidth", newPerformance[3]);
     });
 
-    test("1 should be a valid specification value", async ({
-      page,
-    }) => {
+    test("1 should be a valid specification value", async ({ page }) => {
       const gpu = sampleData[0];
-      
+
       // Activate the Edit mode
       await page.getByRole("button", { name: /edit/i }).click();
 
@@ -244,7 +236,11 @@ test.describe("testing the edit mode", () => {
       await navigateToGpuPage(page, gpu);
 
       // Assert the field has been correctly updated
-      await assertDataRow(page, "VRAM", `${newVramAmount * 1000}MB ${gpu.memtype}`);
+      await assertDataRow(
+        page,
+        "VRAM",
+        `${newVramAmount * 1000}MB ${gpu.memtype}`,
+      );
     });
 
     test("the Memory Clock speed should accept a float numeric value", async ({
@@ -265,10 +261,14 @@ test.describe("testing the edit mode", () => {
 
       // Reload the current page to verify persistence
       await navigateToGpuPage(page, gpu);
-      await assertDataRow(page, "Memory Clock", `${newMemClockSpeed} Gbps effective`);
+      await assertDataRow(
+        page,
+        "Memory Clock",
+        `${newMemClockSpeed} Gbps effective`,
+      );
     });
   });
-  
+
   test.describe("invalid data", () => {
     test("inserting an invalid value should display a proper error message", async ({
       page,
@@ -285,7 +285,9 @@ test.describe("testing the edit mode", () => {
       await page.getByRole("button", { name: /save/i }).click();
 
       // Assert an error message is displayed with a validation error message
-      await expect(page.getByText(/cores must be greater than 0/i)).toBeVisible();
+      await expect(
+        page.getByText(/cores must be greater than 0/i),
+      ).toBeVisible();
 
       // Reload the page
       await navigateToGpuPage(page, gpu);
@@ -294,9 +296,7 @@ test.describe("testing the edit mode", () => {
       await assertDataRow(page, "Cores", String(gpu.cores));
     });
 
-    test("negative values should not be accepted", async ({
-      page,
-    }) => {
+    test("negative values should not be accepted", async ({ page }) => {
       const gpu = sampleData[0];
 
       // Activate the Edit mode
@@ -312,8 +312,12 @@ test.describe("testing the edit mode", () => {
       await page.getByRole("button", { name: /save/i }).click();
 
       // Assert an error message is displayed with a validation error message
-      await expect(page.getByText(/cores must be greater than 0/i)).toBeVisible();
-      await expect(page.getByText(/base clock must be greater than 0/i)).toBeVisible();
+      await expect(
+        page.getByText(/cores must be greater than 0/i),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/base clock must be greater than 0/i),
+      ).toBeVisible();
 
       // Reload the page
       await navigateToGpuPage(page, gpu);
@@ -323,9 +327,7 @@ test.describe("testing the edit mode", () => {
       await assertDataRow(page, "Base Clock", `${gpu.baseclock} MHz`);
     });
 
-    test("empty values should not be accepted", async ({
-      page,
-    }) => {
+    test("empty values should not be accepted", async ({ page }) => {
       const gpu = sampleData[0];
 
       // Activate the Edit mode
@@ -338,7 +340,9 @@ test.describe("testing the edit mode", () => {
       await page.getByRole("button", { name: /save/i }).click();
 
       // Assert an error message is displayed with a validation error message
-      await expect(page.getByText(/cores must be greater than 0/i)).toBeVisible();
+      await expect(
+        page.getByText(/cores must be greater than 0/i),
+      ).toBeVisible();
 
       // Reload the page
       await navigateToGpuPage(page, gpu);
@@ -367,12 +371,24 @@ test.describe("testing the edit mode", () => {
       await page.getByRole("button", { name: /save/i }).click();
 
       // Assert an error message is displayed with all validation error messages
-      await expect(page.getByText(/cores must be an integer value/i)).toBeVisible();
-      await expect(page.getByText(/tmus must be an integer value/i)).toBeVisible();
-      await expect(page.getByText(/rops must be an integer value/i)).toBeVisible();
-      await expect(page.getByText(/bus width must be an integer value/i)).toBeVisible();
-      await expect(page.getByText(/base clock speed must be an integer value/i)).toBeVisible();
-      await expect(page.getByText(/boost clock speed must be an integer value/i)).toBeVisible();
+      await expect(
+        page.getByText(/cores must be an integer value/i),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/tmus must be an integer value/i),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/rops must be an integer value/i),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/bus width must be an integer value/i),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/base clock speed must be an integer value/i),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/boost clock speed must be an integer value/i),
+      ).toBeVisible();
 
       // Reload the page
       await navigateToGpuPage(page, gpu);
