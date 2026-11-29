@@ -1,6 +1,5 @@
 import { test, expect } from "@playwright/test";
 import { sampleData } from "../../data/sampleData";
-import type { Page } from "@playwright/test";
 
 // Utils
 import calculatePerformance from "@/utils/calculatePerformance";
@@ -8,12 +7,7 @@ import calculatePerformance from "@/utils/calculatePerformance";
 // Helper functions
 import { assertDataRow } from "../../test-utils/assertDataTable";
 import { navigateToGpuPage } from "../../test-utils/navigateToGpuPage";
-
-// Helper functions
-async function editClockField(page: Page, label: string, value: number) {
-  const input = page.getByRole("spinbutton", { name: label });
-  await input.fill(String(value));
-}
+import editInputField from "@/e2e/test-utils/editInputField";
 
 // Tests
 test.describe("testing the override mode", () => {
@@ -71,10 +65,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editClockField(page, "Boost Clock", coreOverclock);
+    await editInputField(page, "Boost Clock", coreOverclock);
 
     // Modify the Memory clock value
-    await editClockField(page, "Memory Clock", memOverclock);
+    await editInputField(page, "Memory Clock", memOverclock);
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
@@ -102,10 +96,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editClockField(page, "Boost Clock", 0);
+    await editInputField(page, "Boost Clock", 0);
 
     // Modify the Memory clock value
-    await editClockField(page, "Memory Clock", 0);
+    await editInputField(page, "Memory Clock", 0);
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
@@ -128,10 +122,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editClockField(page, "Boost Clock", coreOverclock);
+    await editInputField(page, "Boost Clock", coreOverclock);
 
     // Modify the Memory clock value
-    await editClockField(page, "Memory Clock", memOverclock);
+    await editInputField(page, "Memory Clock", memOverclock);
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
@@ -160,10 +154,10 @@ test.describe("testing the override mode", () => {
     await page.getByRole("button", { name: /override clock/i }).click();
 
     // Modify the Boost clock value
-    await editClockField(page, "Boost Clock", coreOverclock);
+    await editInputField(page, "Boost Clock", coreOverclock);
 
     // Modify the Memory clock value
-    await editClockField(page, "Memory Clock", memOverclock);
+    await editInputField(page, "Memory Clock", memOverclock);
 
     // Confirm the changes
     await page.getByRole("button", { name: /confirm/i }).click();
