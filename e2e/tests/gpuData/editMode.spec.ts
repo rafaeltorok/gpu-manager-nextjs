@@ -286,7 +286,7 @@ test.describe("testing the edit mode", () => {
 
       // Assert an error message is displayed with a validation error message
       await expect(
-        page.getByText(/cores must be greater than 0/i),
+        page.getByText(/cores must be at least 1/i),
       ).toBeVisible();
 
       // Reload the page
@@ -313,10 +313,10 @@ test.describe("testing the edit mode", () => {
 
       // Assert an error message is displayed with a validation error message
       await expect(
-        page.getByText(/cores must be greater than 0/i),
+        page.getByText(/cores must be at least 1/i),
       ).toBeVisible();
       await expect(
-        page.getByText(/base clock must be greater than 0/i),
+        page.getByText(/base clock must be at least 1/i),
       ).toBeVisible();
 
       // Reload the page
@@ -341,7 +341,7 @@ test.describe("testing the edit mode", () => {
 
       // Assert an error message is displayed with a validation error message
       await expect(
-        page.getByText(/cores must be greater than 0/i),
+        page.getByText(/cores must be at least 1/i),
       ).toBeVisible();
 
       // Reload the page
