@@ -144,4 +144,10 @@ test.describe("testing the home page", () => {
       await assertNavBarVisible(page);
     });
   });
+
+  test.afterAll(async ({ request }) => {
+    // Clear the database after all tests have been completed
+    const resetResponse = await request.post("/api/tests/reset");
+    expect(resetResponse.ok()).toBeTruthy();
+  });
 });

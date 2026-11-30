@@ -173,4 +173,10 @@ test.describe("testing the override mode", () => {
     await assertDataRow(page, "Boost Clock", `${gpu.boostclock} MHz`);
     await assertDataRow(page, "Memory Clock", `${gpu.memclock} Gbps effective`);
   });
+
+  test.afterAll(async ({ request }) => {
+    // Clear the database after all tests have been completed
+    const resetResponse = await request.post("/api/tests/reset");
+    expect(resetResponse.ok()).toBeTruthy();
+  });
 });

@@ -402,4 +402,10 @@ test.describe("testing the edit mode", () => {
       await assertDataRow(page, "Boost Clock", `${gpu.boostclock} MHz`);
     });
   });
+
+  test.afterAll(async ({ request }) => {
+    // Clear the database after all tests have been completed
+    const resetResponse = await request.post("/api/tests/reset");
+    expect(resetResponse.ok()).toBeTruthy();
+  });
 });
