@@ -285,9 +285,7 @@ test.describe("testing the edit mode", () => {
       await page.getByRole("button", { name: /save/i }).click();
 
       // Assert an error message is displayed with a validation error message
-      await expect(
-        page.getByText(/cores must be at least 1/i),
-      ).toBeVisible();
+      await expect(page.getByText(/cores must be at least 1/i)).toBeVisible();
 
       // Reload the page
       await navigateToGpuPage(page, gpu);
@@ -312,9 +310,7 @@ test.describe("testing the edit mode", () => {
       await page.getByRole("button", { name: /save/i }).click();
 
       // Assert an error message is displayed with a validation error message
-      await expect(
-        page.getByText(/cores must be at least 1/i),
-      ).toBeVisible();
+      await expect(page.getByText(/cores must be at least 1/i)).toBeVisible();
       await expect(
         page.getByText(/base clock must be at least 1/i),
       ).toBeVisible();
@@ -340,9 +336,7 @@ test.describe("testing the edit mode", () => {
       await page.getByRole("button", { name: /save/i }).click();
 
       // Assert an error message is displayed with a validation error message
-      await expect(
-        page.getByText(/cores must be at least 1/i),
-      ).toBeVisible();
+      await expect(page.getByText(/cores must be at least 1/i)).toBeVisible();
 
       // Reload the page
       await navigateToGpuPage(page, gpu);

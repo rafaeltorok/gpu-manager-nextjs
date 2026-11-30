@@ -171,67 +171,101 @@ test.describe("testing the GPU data page", () => {
       await navigateToGpuPage(page, gpu);
     });
 
-    test("the button should display a confirmation message", async ({ page }) => {
+    test("the button should display a confirmation message", async ({
+      page,
+    }) => {
       const gpu = sampleData[0];
 
-      // Click on the Remove button     
+      // Click on the Remove button
       await page.getByRole("button", { name: /remove/i }).click();
-      
+
       // Assert a confirmation message is displayed
-      await expect(page.getByText(
-        new RegExp(`remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`, "i")
-      )).toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).toBeVisible();
 
       // Confirm both buttons are visible within the popup dialog message
-      await expect(page.getByRole("button", { name: /confirm/i })).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /confirm/i }),
+      ).toBeVisible();
       await expect(page.getByRole("button", { name: /cancel/i })).toBeVisible();
     });
 
-    test("clicking on the Confirm button should remove the card from the list", async ({ page }) => {
+    test("clicking on the Confirm button should remove the card from the list", async ({
+      page,
+    }) => {
       const gpu = sampleData[0];
 
-      // Click on the Remove button     
+      // Click on the Remove button
       await page.getByRole("button", { name: /remove/i }).click();
-      
+
       // Assert a confirmation message is displayed
-      await expect(page.getByText(
-        new RegExp(`remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`, "i")
-      )).toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).toBeVisible();
 
       // Click on the Confirm button to remove the current card
       await page.getByRole("button", { name: /confirm/i }).click();
 
       // Assert the confirmation message has been closed
-      await expect(page.getByText(
-        new RegExp(`remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`, "i")
-      )).not.toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).not.toBeVisible();
 
       // Confirm it has been redirected to the cards list page
       await expect(page).toHaveTitle(/gpus | gpu manager/i);
 
       // Assert the card is not present on the list anymore
-      await expect(page.getByText(/no graphics cards are available/i)).toBeVisible();
       await expect(
-        page.getByRole("link", { name: `${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}` }),
+        page.getByText(/no graphics cards are available/i),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", {
+          name: `${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}`,
+        }),
       ).not.toBeVisible();
     });
 
-    test("clicking on the Cancel button should not remove the card from the list", async ({ page }) => {
+    test("clicking on the Cancel button should not remove the card from the list", async ({
+      page,
+    }) => {
       const gpu = sampleData[0];
 
-      // Click on the Remove button     
+      // Click on the Remove button
       await page.getByRole("button", { name: /remove/i }).click();
-      
+
       // Assert a confirmation message is displayed
-      await expect(page.getByText(
-        new RegExp(`remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`, "i")
-      )).toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).toBeVisible();
 
       // Click on the Cancel button
       await page.getByRole("button", { name: /cancel/i }).click();
 
       // Confirm the current page is still the card info page
-      await expect(page).toHaveTitle(new RegExp(`${gpu.model} | GPU Manager`, "i"));
+      await expect(page).toHaveTitle(
+        new RegExp(`${gpu.model} | GPU Manager`, "i"),
+      );
       await expect(
         page
           .locator("div[aria-label='Data table title']")
@@ -246,37 +280,56 @@ test.describe("testing the GPU data page", () => {
 
       // Assert the card is still present on the list
       await expect(
-        page.getByRole("link", { name: `${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}` }),
+        page.getByRole("link", {
+          name: `${gpu.manufacturer} ${gpu.gpuline} ${gpu.model}`,
+        }),
       ).toBeVisible();
     });
 
-    test("removing a card should automatically redirect to the cards list page", async ({ page }) => {
+    test("removing a card should automatically redirect to the cards list page", async ({
+      page,
+    }) => {
       const gpu = sampleData[0];
 
-      // Click on the Remove button     
+      // Click on the Remove button
       await page.getByRole("button", { name: /remove/i }).click();
-      
+
       // Assert a confirmation message is displayed
-      await expect(page.getByText(
-        new RegExp(`remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`, "i")
-      )).toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).toBeVisible();
 
       // Click on the Confirm button to remove the current card
       await page.getByRole("button", { name: /confirm/i }).click();
 
       // Assert the confirmation message has been closed
-      await expect(page.getByText(
-        new RegExp(`remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`, "i")
-      )).not.toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${gpu.manufacturer} ${gpu.gpuline} ${gpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).not.toBeVisible();
 
       // Assert is it currently on the cards list view
       await expect(page).toHaveTitle(/gpus | gpu manager/i);
-      await expect(page.getByText(/no graphics cards are available/i)).toBeVisible();
+      await expect(
+        page.getByText(/no graphics cards are available/i),
+      ).toBeVisible();
     });
 
-    test("removing a card should not remove any other cards besides the current one", async ({ request, page }) => {
+    test("removing a card should not remove any other cards besides the current one", async ({
+      request,
+      page,
+    }) => {
       const firstGpu = sampleData[0];
-      
+
       // Add another sample card for the test
       const secondGpu = sampleData[1];
       const response = await request.post("/api/gpus", {
@@ -287,32 +340,46 @@ test.describe("testing the GPU data page", () => {
       // Navigate to the second card info page
       await navigateToGpuPage(page, secondGpu);
 
-      // Click on the Remove button     
+      // Click on the Remove button
       await page.getByRole("button", { name: /remove/i }).click();
-      
+
       // Assert a confirmation message is displayed
-      await expect(page.getByText(
-        new RegExp(`remove ${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model} from the list?`, "i")
-      )).toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).toBeVisible();
 
       // Click on the Confirm button to remove the current card
       await page.getByRole("button", { name: /confirm/i }).click();
 
       // Assert the confirmation message has been closed
-      await expect(page.getByText(
-        new RegExp(`remove ${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model} from the list?`, "i")
-      )).not.toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(
+            `remove ${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model} from the list?`,
+            "i",
+          ),
+        ),
+      ).not.toBeVisible();
 
       // Confirm it has been redirected to the cards list page
       await expect(page).toHaveTitle(/gpus | gpu manager/i);
 
       // Assert only the second card has been removed
       await expect(
-        page.getByRole("link", { name: `${firstGpu.manufacturer} ${firstGpu.gpuline} ${firstGpu.model}` }),
+        page.getByRole("link", {
+          name: `${firstGpu.manufacturer} ${firstGpu.gpuline} ${firstGpu.model}`,
+        }),
       ).toBeVisible();
 
       await expect(
-        page.getByRole("link", { name: `${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model}` }),
+        page.getByRole("link", {
+          name: `${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model}`,
+        }),
       ).not.toBeVisible();
     });
   });

@@ -29,8 +29,7 @@ export async function assertDataRow(page: Page, name: string, value: string) {
 // Wrapper for the assertDataRow function, check if every single row of the data table is correct
 export async function assertGpuData(page: Page, gpu: NewGpu) {
   // Format the VRAM suffix in either MB or GB
-  const vramToDisplay =
-    gpu.vram < 1 ? `${gpu.vram * 1000}MB` : `${gpu.vram}GB`;
+  const vramToDisplay = gpu.vram < 1 ? `${gpu.vram * 1000}MB` : `${gpu.vram}GB`;
 
   // Assert the specification rows are correct
   await assertDataRow(page, "Cores", String(gpu.cores));
