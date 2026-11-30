@@ -51,38 +51,38 @@ const FormSchema = z.object({
   id: z.string(),
   manufacturer: z
     .string()
-    .min(3, "Manufacturer name must be at least 3 chars long."),
+    .min(3, "Manufacturer name must be at least 3 chars long"),
   gpuline: z.string().default(""),
-  model: z.string().min(3, "Model must be at least 3 chars long."),
+  model: z.string().min(3, "Model must be at least 3 chars long"),
   cores: z.coerce
     .number()
-    .gt(0, { message: "Cores must be greater than 0" })
+    .gte(1, { message: "Cores must be at least 1" })
     .int({ message: "Cores must be an integer value" }),
   tmus: z.coerce
     .number()
-    .gt(0, { message: "TMUs must be greater than 0" })
+    .gte(1, { message: "TMUs must be at least 1" })
     .int({ message: "TMUs must be an integer value" }),
   rops: z.coerce
     .number()
-    .gt(0, { message: "ROPs must be greater than 0" })
+    .gte(1, { message: "ROPs must be at least 1" })
     .int({ message: "ROPs must be an integer value" }),
-  vram: z.coerce.number().gt(0, { message: "VRAM must be greater than 0" }),
+  vram: z.coerce.number().gte(0.016, { message: "VRAM must be at least 16MB" }),
   bus: z.coerce
     .number()
-    .gt(0, { message: "Bus width must be greater than 0" })
+    .gte(1, { message: "Bus width must be at least 1" })
     .int({ message: "Bus width must be an integer value" }),
-  memtype: z.string().min(3, "Memory type must be at least 3 chars long."),
+  memtype: z.string().min(3, "Memory type must be at least 3 chars long"),
   baseclock: z.coerce
     .number()
-    .gt(0, { message: "Base clock must be greater than 0" })
+    .gte(1, { message: "Base clock must be at least 1" })
     .int({ message: "Base clock speed must be an integer value" }),
   boostclock: z.coerce
     .number()
-    .gt(0, { message: "Boost clock must be greater than 0" })
+    .gte(1, { message: "Boost clock must be at least 1" })
     .int({ message: "Boost clock speed must be an integer value" }),
   memclock: z.coerce
     .number()
-    .gt(0, { message: "Memory clock must be greater than 0" }),
+    .gte(0.001, { message: "Memory clock must be at least 1 Mbps effective" }),
 });
 
 const CreateGpu = FormSchema.omit({ id: true });
