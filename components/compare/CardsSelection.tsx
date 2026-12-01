@@ -96,6 +96,7 @@ export default function Selection({ gpus }: SelectionProps) {
       "
     >
       <form
+        aria-label="Cards comparison selection"
         action={handleSelection}
         className="
           flex flex-col
