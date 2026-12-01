@@ -12,7 +12,10 @@ export default function Title({
   secondGpuClass,
 }: TitleProps) {
   return (
-    <div className="flex mx-auto">
+    <div
+      aria-label="Comparison title"
+      className="flex mx-auto"
+    >
       <div className="w-1/4"></div>
 
       <div

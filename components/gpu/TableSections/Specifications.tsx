@@ -1,3 +1,5 @@
+import formatVramAmount from "@/utils/formatVramAmount";
+
 // Components
 import Division from "../TableRows/Division";
 import StandardRow from "../TableRows/StandardRow";
@@ -18,10 +20,6 @@ export default function Specifications({
   editMode,
   gpuClass,
 }: SpecificationsProps) {
-  // Format the VRAM suffix in either MB or GB
-  const vramToDisplay =
-    gpuData.vram < 1 ? `${gpuData.vram * 1000}MB` : `${gpuData.vram}GB`;
-
   return (
     <div className="sm:flex sm:flex-col">
       <Division title="Specifications" />
@@ -54,7 +52,7 @@ export default function Specifications({
       />
       <StandardRow
         header="VRAM"
-        data={`${vramToDisplay} ${gpuData.memtype}`}
+        data={`${formatVramAmount(gpuData)} ${gpuData.memtype}`}
         gpuClass={gpuClass}
         editMode={editMode}
         originalData={gpuData}

@@ -76,8 +76,6 @@ test.describe("testing the override mode", () => {
     // Calculate the new performance with the modified values
     const newPerformance = calculatePerformance({
       ...gpu,
-      id: "1",
-      gpuline: "",
       boostclock: coreOverclock,
       memclock: memOverclock,
     });

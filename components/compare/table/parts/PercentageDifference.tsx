@@ -12,7 +12,10 @@ export default function PercentageDifference({
   secondValue,
 }: PercentageDifferenceProps) {
   return (
-    <div className="w-1/4 p-2 bg-[#252525]/50">
+    <div
+      aria-label="Comparison row percentage"
+      className="w-1/4 p-2 bg-[#252525]/50"
+    >
       {firstValue === 0 || secondValue === 0 ? (
         <div>N/A</div>
       ) : (

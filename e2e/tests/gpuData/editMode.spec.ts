@@ -122,8 +122,6 @@ test.describe("testing the edit mode", () => {
       // Calculate the new performance with the modified values
       const newPerformance = calculatePerformance({
         ...gpu,
-        id: "1",
-        gpuline: "",
         boostclock: newCoreClockSpeed,
         memclock: newMemClockSpeed,
       });
@@ -169,8 +167,6 @@ test.describe("testing the edit mode", () => {
       // Calculate the new performance with the modified values
       const newPerformance = calculatePerformance({
         ...gpu,
-        id: "1",
-        gpuline: "",
         cores: newCoresCount,
         tmus: newTmus,
         rops: newRops,
