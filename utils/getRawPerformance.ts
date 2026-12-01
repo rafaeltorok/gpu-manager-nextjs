@@ -1,5 +1,5 @@
 // TypeScript types
-import type { GpuType } from "../types/gpu";
+import type { GpuType, NewGpu } from "../types/gpu";
 
 // Helper function
 function isValidData(data: unknown): boolean {
@@ -7,7 +7,7 @@ function isValidData(data: unknown): boolean {
 }
 
 // Get Raw Performance util
-export default function getRawPerformance(gpu: GpuType): number[] {
+export default function getRawPerformance(gpu: GpuType | NewGpu): number[] {
   return [
     getRawFp32(gpu.model, gpu.cores, gpu.boostclock),
     getRawTextureRate(gpu.tmus, gpu.boostclock),
