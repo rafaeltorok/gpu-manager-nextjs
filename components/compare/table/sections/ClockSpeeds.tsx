@@ -1,26 +1,21 @@
 // Components
 import Division from "@/components/gpu/TableRows/Division";
-import Header from "../parts/Header";
-import PercentageDifference from "../parts/PercentageDifference";
+import ComparisonRow from "../parts/ComparisonRow";
 
 // TypeScript types
-interface CardClocks {
-  baseclock: number;
-  boostclock: number;
-  memclock: number;
-}
+import type { GpuType } from "@/types/gpu";
 
 interface ClockSpeedsProps {
-  firstGpuClockSpeeds: CardClocks;
-  secondGpuClockSpeeds: CardClocks;
+  firstGpuData: GpuType | undefined;
+  secondGpuData: GpuType | undefined;
   firstGpuClass: string;
   secondGpuClass: string;
   editMode: boolean;
 }
 
 export default function ClockSpeeds({
-  firstGpuClockSpeeds,
-  secondGpuClockSpeeds,
+  firstGpuData,
+  secondGpuData,
   firstGpuClass,
   secondGpuClass,
   editMode,
@@ -29,89 +24,40 @@ export default function ClockSpeeds({
     <div>
       <Division title="Clock Speeds" />
       {/* Base Clock */}
-      <div className="flex mx-auto text-center align-center">
-        <Header header={"Base Clock"} />
-        <div className={`${firstGpuClass} w-1/4 p-2`}>
-          {String(firstGpuClockSpeeds.baseclock || "N/A")} MHz
-        </div>
-        <div className={`${secondGpuClass} w-1/4 p-2`}>
-          {String(secondGpuClockSpeeds.baseclock || "N/A")} MHz
-        </div>
-        <PercentageDifference
-          firstValue={firstGpuClockSpeeds.baseclock || 0}
-          secondValue={secondGpuClockSpeeds.baseclock || 0}
-        />
-      </div>
+      <ComparisonRow
+        header="Base Clock"
+        firstGpuDisplayData={`${firstGpuData?.baseclock || "N/A"} MHz`}
+        firstGpuValue={firstGpuData?.baseclock}
+        firstGpuClass={firstGpuClass}
+        secondGpuDisplayData={`${secondGpuData?.baseclock || "N/A"} MHz`}
+        secondGpuValue={secondGpuData?.baseclock}
+        secondGpuClass={secondGpuClass}
+        editMode={editMode}
+      />
 
       {/* Boost Clock */}
-      <div className="flex mx-auto text-center align-center">
-        <Header header={"Boost Clock"} />
-        {editMode ? (
-          <>
-            <input
-              name="f-boostclock"
-              type="number"
-              defaultValue={firstGpuClockSpeeds.boostclock || ""}
-              className="w-1/4 p-2"
-            />
-            <input
-              name="s-boostclock"
-              type="number"
-              defaultValue={secondGpuClockSpeeds.boostclock || ""}
-              className="w-1/4 p-2"
-            />
-          </>
-        ) : (
-          <>
-            <div className={`${firstGpuClass} w-1/4 p-2`}>
-              {String(firstGpuClockSpeeds.boostclock || "N/A")} MHz
-            </div>
-            <div className={`${secondGpuClass} w-1/4 p-2`}>
-              {String(secondGpuClockSpeeds.boostclock || "N/A")} MHz
-            </div>
-            <PercentageDifference
-              firstValue={firstGpuClockSpeeds.boostclock || 0}
-              secondValue={secondGpuClockSpeeds.boostclock || 0}
-            />
-          </>
-        )}
-      </div>
+      <ComparisonRow
+        header="Boost Clock"
+        firstGpuDisplayData={`${firstGpuData?.boostclock || "N/A"} MHz`}
+        firstGpuValue={firstGpuData?.boostclock}
+        firstGpuClass={firstGpuClass}
+        secondGpuDisplayData={`${secondGpuData?.boostclock || "N/A"} MHz`}
+        secondGpuValue={secondGpuData?.boostclock}
+        secondGpuClass={secondGpuClass}
+        editMode={editMode}
+      />
 
       {/* Memory Clock */}
-      <div className="flex mx-auto text-center align-center">
-        <Header header={"Memory Clock"} />
-        {editMode ? (
-          <>
-            <input
-              name="f-memclock"
-              type="number"
-              step="any"
-              defaultValue={firstGpuClockSpeeds.memclock || ""}
-              className="w-1/4 p-2"
-            />
-            <input
-              name="s-memclock"
-              type="number"
-              step="any"
-              defaultValue={secondGpuClockSpeeds.memclock || ""}
-              className="w-1/4 p-2"
-            />
-          </>
-        ) : (
-          <>
-            <div className={`${firstGpuClass} w-1/4 p-2`}>
-              {String(firstGpuClockSpeeds.memclock || "N/A")} Gbps effective
-            </div>
-            <div className={`${secondGpuClass} w-1/4 p-2`}>
-              {String(secondGpuClockSpeeds.memclock || "N/A")} Gbps effective
-            </div>
-            <PercentageDifference
-              firstValue={firstGpuClockSpeeds.memclock || 0}
-              secondValue={secondGpuClockSpeeds.memclock || 0}
-            />
-          </>
-        )}
-      </div>
+      <ComparisonRow
+        header="Memory Clock"
+        firstGpuDisplayData={`${firstGpuData?.memclock || "N/A"} Gbps effective`}
+        firstGpuValue={firstGpuData?.memclock}
+        firstGpuClass={firstGpuClass}
+        secondGpuDisplayData={`${secondGpuData?.memclock || "N/A"} Gbps effective`}
+        secondGpuValue={secondGpuData?.memclock}
+        secondGpuClass={secondGpuClass}
+        editMode={editMode}
+      />
     </div>
   );
 }

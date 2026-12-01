@@ -121,6 +121,7 @@ export default function ComparisonTable({
     <main>
       <section>
         <form
+          aria-label="Comparison table"
           action={handleClocksUpdate}
           className="
             flex flex-col
@@ -147,12 +148,13 @@ export default function ComparisonTable({
             secondGpuData={secondGpuData}
             firstGpuClass={firstGpuClass}
             secondGpuClass={secondGpuClass}
+            editMode={editMode}
           />
 
           {/* Wrapper for the Clock Speeds section */}
           <ClockSpeeds
-            firstGpuClockSpeeds={firstClocks}
-            secondGpuClockSpeeds={secondClocks}
+            firstGpuData={firstGpuData}
+            secondGpuData={secondGpuData}
             firstGpuClass={firstGpuClass}
             secondGpuClass={secondGpuClass}
             editMode={editMode}
@@ -166,6 +168,7 @@ export default function ComparisonTable({
             secondGpuDisplayPerformance={secondGpuDisplayPerformance}
             firstGpuRawPerformance={firstGpuRawPerformance}
             secondGpuRawPerformance={secondGpuRawPerformance}
+            editMode={editMode}
           />
 
           {/* Wrapper for the table controls */}

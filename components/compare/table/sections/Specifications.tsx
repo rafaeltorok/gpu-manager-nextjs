@@ -10,6 +10,7 @@ interface SpecificationsProps {
   secondGpuData: GpuType | undefined;
   firstGpuClass: string;
   secondGpuClass: string;
+  editMode: boolean;
 }
 
 export default function Specifications({
@@ -17,6 +18,7 @@ export default function Specifications({
   secondGpuData,
   firstGpuClass,
   secondGpuClass,
+  editMode,
 }: SpecificationsProps) {
   // Format the VRAM output in either MB or GB
   const vramAmount = (vram: number | undefined) => {
@@ -37,6 +39,7 @@ export default function Specifications({
         secondGpuDisplayData={String(secondGpuData?.cores || "N/A")}
         secondGpuValue={secondGpuData?.cores}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
       <ComparisonRow
         header="TMUs"
@@ -46,6 +49,7 @@ export default function Specifications({
         secondGpuDisplayData={String(secondGpuData?.tmus || "N/A")}
         secondGpuValue={secondGpuData?.tmus}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
       <ComparisonRow
         header="ROPs"
@@ -55,6 +59,7 @@ export default function Specifications({
         secondGpuDisplayData={String(secondGpuData?.rops || "N/A")}
         secondGpuValue={secondGpuData?.rops}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
       <ComparisonRow
         header="VRAM"
@@ -64,6 +69,7 @@ export default function Specifications({
         secondGpuDisplayData={`${vramAmount(secondGpuData?.vram) || "N/A"} ${secondGpuData?.memtype || ""}`}
         secondGpuValue={secondGpuData?.vram}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
       <ComparisonRow
         header="Bus Width"
@@ -73,6 +79,7 @@ export default function Specifications({
         secondGpuDisplayData={`${String(secondGpuData?.bus || "N/A")} bit`}
         secondGpuValue={secondGpuData?.bus}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
     </div>
   );

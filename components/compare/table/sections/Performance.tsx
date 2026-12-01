@@ -10,6 +10,7 @@ interface PerformanceProps {
   secondGpuDisplayPerformance: string[];
   firstGpuRawPerformance: number[];
   secondGpuRawPerformance: number[];
+  editMode: boolean;
 }
 
 export default function Performance({
@@ -19,6 +20,7 @@ export default function Performance({
   secondGpuDisplayPerformance,
   firstGpuRawPerformance,
   secondGpuRawPerformance,
+  editMode,
 }: PerformanceProps) {
   return (
     <div>
@@ -31,6 +33,7 @@ export default function Performance({
         secondGpuDisplayData={String(secondGpuDisplayPerformance[0])}
         secondGpuValue={secondGpuRawPerformance[0]}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
       <ComparisonRow
         header="Texture Rate"
@@ -40,6 +43,7 @@ export default function Performance({
         secondGpuDisplayData={String(secondGpuDisplayPerformance[1])}
         secondGpuValue={secondGpuRawPerformance[1]}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
       <ComparisonRow
         header="Pixel Rate"
@@ -49,6 +53,7 @@ export default function Performance({
         secondGpuDisplayData={String(secondGpuDisplayPerformance[2])}
         secondGpuValue={secondGpuRawPerformance[2]}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
       <ComparisonRow
         header="Bandwidth"
@@ -58,6 +63,7 @@ export default function Performance({
         secondGpuDisplayData={String(secondGpuDisplayPerformance[3])}
         secondGpuValue={secondGpuRawPerformance[3]}
         secondGpuClass={secondGpuClass}
+        editMode={editMode}
       />
     </div>
   );
