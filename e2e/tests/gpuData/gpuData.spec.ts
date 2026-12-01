@@ -145,11 +145,7 @@ test.describe("testing the GPU data page", () => {
       await navigateToGpuPage(page, gpu);
 
       // Assert the FP32 performance has the proper GFLOPS suffix
-      const performance = calculatePerformance({
-        id: "1",
-        gpuline: gpu.gpuline || "",
-        ...gpu,
-      });
+      const performance = calculatePerformance(gpu);
       await assertDataRow(page, "FP32(float)", performance[0]);
     });
   });
