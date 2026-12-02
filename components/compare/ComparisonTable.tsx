@@ -153,8 +153,8 @@ export default function ComparisonTable({
 
           {/* Wrapper for the Clock Speeds section */}
           <ClockSpeeds
-            firstGpuData={firstGpuData}
-            secondGpuData={secondGpuData}
+            firstGpuClockSpeeds={firstClocks}
+            secondGpuClockSpeeds={secondClocks}
             firstGpuClass={firstGpuClass}
             secondGpuClass={secondGpuClass}
             editMode={editMode}
