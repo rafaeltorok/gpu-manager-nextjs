@@ -11,7 +11,7 @@ import { navigateToGpuPage } from "../../test-utils/navigateToGpuPage";
 // Tests
 test.describe("testing the GPU data page", () => {
   test.beforeAll(async ({ request }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
@@ -92,7 +92,7 @@ test.describe("testing the GPU data page", () => {
       const gpu = sampleData[0];
       await navigateToGpuPage(page, gpu);
 
-      // Assert each button is present
+      // Assert all of the table control buttons are present
       await expect(
         page.getByRole("button", { name: /override clock/i }),
       ).toBeVisible();
@@ -101,7 +101,7 @@ test.describe("testing the GPU data page", () => {
     });
   });
 
-  test.describe("testing the data inside of the GPU table", () => {
+  test.describe("the graphics card information", () => {
     test("the card specifications and performance should be present", async ({
       page,
     }) => {
@@ -109,7 +109,7 @@ test.describe("testing the GPU data page", () => {
       const gpu = sampleData[0];
       await navigateToGpuPage(page, gpu);
 
-      // Assert the correct card data is present within the data table
+      // Assert the correct card data is present within the table
       await assertGpuData(page, gpu);
     });
 
@@ -152,7 +152,7 @@ test.describe("testing the GPU data page", () => {
 
   test.describe("the remove button", () => {
     test.beforeEach(async ({ request, page }) => {
-      // Reset the database before running adding the sample data
+      // Clear all data from the database
       const resetResponse = await request.post("/api/tests/reset");
       expect(resetResponse.ok()).toBeTruthy();
 

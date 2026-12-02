@@ -6,8 +6,6 @@ import type { NewGpu } from "@/types/gpu";
 
 // Helper functions
 import { assertGpuData } from "../test-utils/assertDataTable";
-
-// Helper functions
 import {
   fillAddForm,
   assertInputFieldsData,
@@ -18,7 +16,7 @@ import {
 // Tests
 test.describe("testing the Add New graphics card form", () => {
   test.beforeEach(async ({ request, page }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
@@ -274,11 +272,9 @@ test.describe("testing the Add New graphics card form", () => {
 
       // Assert the error messages for each field are being displayed inside of the form
       await expect(
-        page
-          .locator("div")
-          .filter({
-            hasText: /^manufacturer name must be at least 3 chars long$/i,
-          }),
+        page.locator("div").filter({
+          hasText: /^manufacturer name must be at least 3 chars long$/i,
+        }),
       ).toBeVisible();
       await expect(
         page
@@ -320,11 +316,9 @@ test.describe("testing the Add New graphics card form", () => {
           .filter({ hasText: /^boost clock must be at least 1$/i }),
       ).toBeVisible();
       await expect(
-        page
-          .locator("div")
-          .filter({
-            hasText: /^memory clock must be at least 1 mbps effective$/i,
-          }),
+        page.locator("div").filter({
+          hasText: /^memory clock must be at least 1 mbps effective$/i,
+        }),
       ).toBeVisible();
     });
 

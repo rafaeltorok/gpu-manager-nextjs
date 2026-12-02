@@ -138,6 +138,21 @@ export const sampleData: NewGpu[] = [
   },
   {
     // Index 9
+    manufacturer: "AMD",
+    gpuline: "Radeon",
+    model: "RX 7900 GRE",
+    cores: 5120,
+    tmus: 320,
+    rops: 160,
+    vram: 16,
+    bus: 256,
+    memtype: "GDDR6",
+    baseclock: 1287,
+    boostclock: 2245,
+    memclock: 18,
+  },
+  {
+    // Index 10
     manufacturer: "Intel",
     gpuline: "Arc",
     model: "B580",
@@ -152,7 +167,7 @@ export const sampleData: NewGpu[] = [
     memclock: 19,
   },
   {
-    // Index 10
+    // Index 11
     manufacturer: "Intel",
     gpuline: "Arc",
     model: "A770",

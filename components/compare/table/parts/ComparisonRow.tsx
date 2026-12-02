@@ -26,7 +26,10 @@ export default function ComparisonRow({
   editMode,
 }: ComparisonRowProps) {
   return (
-    <div aria-label="Comparison row" className="flex mx-auto text-center align-center">
+    <div
+      aria-label="Comparison row"
+      className="flex mx-auto text-center align-center"
+    >
       <Header header={header} />
 
       {/* Control if a standard read only field or an input field, should be rendered depending on the current mode */}
@@ -74,7 +77,10 @@ export default function ComparisonRow({
             <>
               {/* For all of the non-editable data, render a standard read only row */}
               <DataField value={firstGpuDisplayData} gpuClass={firstGpuClass} />
-              <DataField value={secondGpuDisplayData} gpuClass={secondGpuClass} />
+              <DataField
+                value={secondGpuDisplayData}
+                gpuClass={secondGpuClass}
+              />
             </>
           )}
         </>
@@ -83,7 +89,7 @@ export default function ComparisonRow({
           {/* if Edit mode is false, render a standard read only data row */}
           <DataField value={firstGpuDisplayData} gpuClass={firstGpuClass} />
           <DataField value={secondGpuDisplayData} gpuClass={secondGpuClass} />
-        </>        
+        </>
       )}
 
       <PercentageDifference

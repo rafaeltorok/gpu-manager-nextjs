@@ -2,20 +2,23 @@
 import Division from "@/components/gpu/TableRows/Division";
 import ComparisonRow from "../parts/ComparisonRow";
 
-// TypeScript types
-import type { GpuType } from "@/types/gpu";
+interface CardClocks {
+  baseclock: number;
+  boostclock: number;
+  memclock: number;
+}
 
 interface ClockSpeedsProps {
-  firstGpuData: GpuType | undefined;
-  secondGpuData: GpuType | undefined;
+  firstGpuClockSpeeds: CardClocks;
+  secondGpuClockSpeeds: CardClocks;
   firstGpuClass: string;
   secondGpuClass: string;
   editMode: boolean;
 }
 
 export default function ClockSpeeds({
-  firstGpuData,
-  secondGpuData,
+  firstGpuClockSpeeds,
+  secondGpuClockSpeeds,
   firstGpuClass,
   secondGpuClass,
   editMode,
@@ -26,11 +29,11 @@ export default function ClockSpeeds({
       {/* Base Clock */}
       <ComparisonRow
         header="Base Clock"
-        firstGpuDisplayData={`${firstGpuData?.baseclock || "N/A"} MHz`}
-        firstGpuValue={firstGpuData?.baseclock}
+        firstGpuDisplayData={`${firstGpuClockSpeeds.baseclock || "N/A"} MHz`}
+        firstGpuValue={firstGpuClockSpeeds.baseclock}
         firstGpuClass={firstGpuClass}
-        secondGpuDisplayData={`${secondGpuData?.baseclock || "N/A"} MHz`}
-        secondGpuValue={secondGpuData?.baseclock}
+        secondGpuDisplayData={`${secondGpuClockSpeeds.baseclock || "N/A"} MHz`}
+        secondGpuValue={secondGpuClockSpeeds.baseclock}
         secondGpuClass={secondGpuClass}
         editMode={editMode}
       />
@@ -38,11 +41,11 @@ export default function ClockSpeeds({
       {/* Boost Clock */}
       <ComparisonRow
         header="Boost Clock"
-        firstGpuDisplayData={`${firstGpuData?.boostclock || "N/A"} MHz`}
-        firstGpuValue={firstGpuData?.boostclock}
+        firstGpuDisplayData={`${firstGpuClockSpeeds.boostclock || "N/A"} MHz`}
+        firstGpuValue={firstGpuClockSpeeds.boostclock}
         firstGpuClass={firstGpuClass}
-        secondGpuDisplayData={`${secondGpuData?.boostclock || "N/A"} MHz`}
-        secondGpuValue={secondGpuData?.boostclock}
+        secondGpuDisplayData={`${secondGpuClockSpeeds.boostclock || "N/A"} MHz`}
+        secondGpuValue={secondGpuClockSpeeds.boostclock}
         secondGpuClass={secondGpuClass}
         editMode={editMode}
       />
@@ -50,11 +53,11 @@ export default function ClockSpeeds({
       {/* Memory Clock */}
       <ComparisonRow
         header="Memory Clock"
-        firstGpuDisplayData={`${firstGpuData?.memclock || "N/A"} Gbps effective`}
-        firstGpuValue={firstGpuData?.memclock}
+        firstGpuDisplayData={`${firstGpuClockSpeeds.memclock || "N/A"} Gbps effective`}
+        firstGpuValue={firstGpuClockSpeeds.memclock}
         firstGpuClass={firstGpuClass}
-        secondGpuDisplayData={`${secondGpuData?.memclock || "N/A"} Gbps effective`}
-        secondGpuValue={secondGpuData?.memclock}
+        secondGpuDisplayData={`${secondGpuClockSpeeds.memclock || "N/A"} Gbps effective`}
+        secondGpuValue={secondGpuClockSpeeds.memclock}
         secondGpuClass={secondGpuClass}
         editMode={editMode}
       />

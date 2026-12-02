@@ -1,10 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { sampleData } from "../data/sampleData";
 
-// Tests
 test.describe("testing the GPU list page", () => {
   test.beforeAll(async ({ request }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
@@ -20,7 +19,7 @@ test.describe("testing the GPU list page", () => {
 
   test.describe("basic list functionality", () => {
     test.beforeEach(async ({ page }) => {
-      // Access the main page
+      // Access the GPU list page
       await page.goto("/gpus");
     });
 
@@ -70,7 +69,7 @@ test.describe("testing the GPU list page", () => {
       // Click on the return button
       await page.getByRole("link", { name: /return/i }).click();
 
-      // Assert it has returned to the list view
+      // Assert it has been returned to the list view
       await expect(page).toHaveTitle(/gpus | gpu manager/i);
       await expect(
         page.getByRole("link", { name: "NVIDIA GeForce RTX 3060" }),
