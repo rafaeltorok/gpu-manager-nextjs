@@ -8,7 +8,7 @@ import { selectCardsForComparison } from "../../test-utils/comparisonPage";
 // Tests
 test.describe("the comparison selector", () => {
   test.beforeAll(async ({ request }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
@@ -56,7 +56,7 @@ test.describe("the comparison selector", () => {
     // Enter a search term on the first card selector
     await page.locator("label").filter({ hasText: /first card:/i }).fill("radeon");
 
-    // Confirm all cards available contains the search term provided
+    // Confirm the available cards have been filtered based on the search term provided
     const options = await page.locator("option").all();
 
     for (const option of options) {
@@ -71,13 +71,13 @@ test.describe("the comparison selector", () => {
     // Enter a search term on the first card selector
     await page.locator("label").filter({ hasText: /first card:/i }).fill(firstGpu.model);
 
-    // Select the correct option
+    // Select the option
     await (page.getByRole("option", { name: `${firstGpu.manufacturer} ${firstGpu.gpuline} ${firstGpu.model}` })).click();
 
     // Enter a search term on the second card selector
     await page.locator("label").filter({ hasText: /second card:/i }).fill(secondGpu.model);
 
-    // Select the correct option
+    // Select the option
     await (page.getByRole("option", { name: `${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model}` })).click();
 
     // Click on the confirm button
@@ -110,7 +110,7 @@ test.describe("the comparison selector", () => {
   });
 
   test("when no graphics cards are available, it should display a proper message", async ({ page, request }) => {
-    // Empty the database before running the test
+    // Clear the database before running the test
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
@@ -139,7 +139,7 @@ test.describe("the comparison selector", () => {
     // Wait for the comparison to finish loading
     await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
 
-    // Assert both slugs are present within the url params
+    // Assert both slug values are present within the url params
     await expect(page).toHaveURL((url) => {
       const params = url.searchParams;
       return (
@@ -150,13 +150,13 @@ test.describe("the comparison selector", () => {
     });
   });
 
-  test("entering the cards slugs within the URL params, should automatically selected them for the comparison", async ({ page }) => {
+  test("entering the slug values within the URL params, should automatically selected the cards for comparison", async ({ page }) => {
     const firstGpu = sampleData[0];
     const secondGpu = sampleData[1];
     const firstSlug = generateSlug(`${firstGpu.manufacturer} ${firstGpu.gpuline} ${firstGpu.model}`);
     const secondSlug = generateSlug(`${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model}`);
 
-    // Enter the cards names within the URL params
+    // Enter the slug values within the URL params
     await page.goto(`/gpus/compare?first=${firstSlug}&second=${secondSlug}`);
 
     // Assert the correct cards have been selected within each respective selector
@@ -166,7 +166,7 @@ test.describe("the comparison selector", () => {
     await expect(page.locator("label").filter({ hasText: /second card:/i }))
       .toHaveValue(`${secondGpu.manufacturer} ${secondGpu.gpuline} ${secondGpu.model}`);
 
-    // Assert the correct cards have been selected
+    // Assert the correct cards have been selected for the comparison table
     await expect(page.locator("div[aria-label='Comparison title']")
       .filter({ hasText: firstGpu.model })
     ).toBeVisible();
@@ -188,7 +188,7 @@ test.describe("the comparison selector", () => {
     // Wait for the comparison to finish loading
     await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
 
-    // click on the Swap button
+    // Click on the Swap button
     await page.getByRole("form", { name: "Cards comparison selection" })
       .getByRole("button", { name: /swap/i })
       .click();
@@ -203,7 +203,7 @@ test.describe("the comparison selector", () => {
     await expect(page.locator("label").filter({ hasText: /second card:/i }))
       .toHaveValue(`${firstGpu.manufacturer} ${firstGpu.gpuline} ${firstGpu.model}`);
 
-    // Assert the order of the URL params have been changed
+    // Assert the order of the URL params have also been changed
     await expect(page).toHaveURL((url) => {
       const params = url.searchParams;
       return (

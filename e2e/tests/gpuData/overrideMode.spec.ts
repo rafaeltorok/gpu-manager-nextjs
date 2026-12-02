@@ -12,7 +12,7 @@ import editInputField from "@/e2e/test-utils/editInputField";
 // Tests
 test.describe("testing the override mode", () => {
   test.beforeAll(async ({ request }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 

@@ -4,7 +4,7 @@ import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import type { NewGpu } from "@/types/gpu";
 
-// Fill up all fields of the add form
+// Fill up all fields in the add form
 export async function fillAddForm(page: Page, gpuData: NewGpu) {
   await page
     .getByRole("textbox", { name: /manufacturer/i })
@@ -44,7 +44,7 @@ export async function fillAddForm(page: Page, gpuData: NewGpu) {
     .fill(String(gpuData.memclock));
 }
 
-// Confirm if each input field of the form has the correct data on it
+// Assert the input data inside of each input field is correct
 export async function assertInputFieldsData(page: Page, gpuData: NewGpu) {
   await expect(
     page.getByRole("textbox", { name: /manufacturer/i }),
@@ -108,7 +108,7 @@ export async function submitEmptyRequiredField(
   expect(isValueMissing).toBe(true);
 }
 
-// Submits a float value on a integer only field
+// Submit a float value on a integer only field
 export async function submitNonIntegerField(
   page: Page,
   name: RegExp,

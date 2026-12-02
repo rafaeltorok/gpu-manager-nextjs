@@ -6,8 +6,6 @@ import type { NewGpu } from "@/types/gpu";
 
 // Helper functions
 import { assertGpuData } from "../test-utils/assertDataTable";
-
-// Helper functions
 import {
   fillAddForm,
   assertInputFieldsData,
@@ -18,7 +16,7 @@ import {
 // Tests
 test.describe("testing the Add New graphics card form", () => {
   test.beforeEach(async ({ request, page }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 

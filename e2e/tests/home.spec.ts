@@ -13,7 +13,7 @@ async function assertNavBarVisible(page: Page) {
 // Tests
 test.describe("testing the home page", () => {
   test.beforeAll(async ({ request }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
@@ -68,7 +68,7 @@ test.describe("testing the home page", () => {
       // Assert the URL matches the respective selected link
       await expect(page).toHaveURL(/gpus/);
 
-      // Confirm the correct current page title is visible
+      // Confirm the current page title is correct
       await expect(page).toHaveTitle(/gpus | gpu manager/i);
 
       // Return to the main page
@@ -80,7 +80,7 @@ test.describe("testing the home page", () => {
       ).toBeVisible();
     });
 
-    test("the nav bar should be visible on the Pokémon list pages", async ({
+    test("the nav bar should be visible on the GPU list page", async ({
       page,
     }) => {
       // Navigate to the GPU list page
@@ -132,7 +132,7 @@ test.describe("testing the home page", () => {
     test("the nav bar should be visible on the add new page", async ({
       page,
     }) => {
-      // Navigate to the comparison page
+      // Navigate to the add new graphics card page
       await page.goto("/gpus/add");
 
       // Confirm it is on the correct page

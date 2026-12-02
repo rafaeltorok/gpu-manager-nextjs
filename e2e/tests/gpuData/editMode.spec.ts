@@ -10,7 +10,7 @@ import { assertDataRow } from "../../test-utils/assertDataTable";
 import { navigateToGpuPage } from "../../test-utils/navigateToGpuPage";
 import editInputField from "@/e2e/test-utils/editInputField";
 
-// Confirm an input field is rendered on a certain row during the Edit mode
+// Confirm an input field is being rendered on a certain row during the Edit mode
 async function assertInputFieldPresent(page: Page, label: string) {
   await expect(page.getByRole("spinbutton", { name: label })).toBeVisible();
 }
@@ -18,7 +18,7 @@ async function assertInputFieldPresent(page: Page, label: string) {
 // Tests
 test.describe("testing the edit mode", () => {
   test.beforeEach(async ({ page, request }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
