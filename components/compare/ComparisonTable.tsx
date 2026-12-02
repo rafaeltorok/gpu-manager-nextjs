@@ -97,18 +97,36 @@ export default function ComparisonTable({
     const secondMemClock = Number(formData.get("s-memclock"));
 
     // Allow only valid values (positive and non-zero)
-    if (firstGpuData && firstBoostClock > 0 && firstMemClock > 0) {
+    // First graphics card overrides
+    if (firstGpuData && firstBoostClock > 0) {
       setFirstOverride({
         slug: firstGpuData.slug || "",
         boostclock: firstBoostClock,
+        memclock: firstMemClock > 0 ? firstMemClock : firstClocks.memclock,
+      });
+    }
+
+    if (firstGpuData && firstMemClock > 0) {
+      setFirstOverride({
+        slug: firstGpuData.slug || "",
+        boostclock: firstBoostClock > 0 ? firstBoostClock : firstClocks.boostclock,
         memclock: firstMemClock,
       });
     }
 
-    if (secondGpuData && secondBoostClock > 0 && secondMemClock > 0) {
+    // Second graphics card overrides
+    if (secondGpuData && secondBoostClock > 0) {
       setSecondOverride({
         slug: secondGpuData.slug || "",
         boostclock: secondBoostClock,
+        memclock: secondMemClock > 0 ? secondMemClock : secondGpuData.memclock,
+      });
+    }
+
+    if (secondGpuData && secondMemClock > 0) {
+      setSecondOverride({
+        slug: secondGpuData.slug || "",
+        boostclock: secondBoostClock > 0 ? secondBoostClock : secondClocks.boostclock,
         memclock: secondMemClock,
       });
     }
