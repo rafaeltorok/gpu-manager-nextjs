@@ -150,31 +150,6 @@ test.describe("the comparison selector", () => {
     expect(page.getByText(/no graphics cards were found/i)).toBeVisible();
   });
 
-  test("when no graphics cards are available, it should display a proper message", async ({
-    page,
-    request,
-  }) => {
-    // Clear the database before running the test
-    const resetResponse = await request.post("/api/tests/reset");
-    expect(resetResponse.ok()).toBeTruthy();
-
-    // Reload the page to prevent stale data
-    await page.goto("/gpus/compare");
-
-    // Enter a search term on the first card selector
-    await page
-      .locator("label")
-      .filter({ hasText: /first card:/i })
-      .getByLabel("Open popup")
-      .click();
-
-    // Confirm there are no options being displayed
-    expect(await page.locator("option").all()).toHaveLength(0);
-
-    // Assert a proper message is displayed
-    expect(page.getByText(/no graphics cards were found/i)).toBeVisible();
-  });
-
   test("the selected cards should be present within the URL params", async ({
     page,
   }) => {
@@ -301,6 +276,32 @@ test.describe("the comparison selector", () => {
         params.get("second") === firstSlug
       );
     });
+  });
+
+  // Must be ran at last, since it clears the database data
+  test("when no graphics cards are available, it should display a proper message", async ({
+    page,
+    request,
+  }) => {
+    // Clear the database before running the test
+    const resetResponse = await request.post("/api/tests/reset");
+    expect(resetResponse.ok()).toBeTruthy();
+
+    // Reload the page to prevent stale data
+    await page.goto("/gpus/compare");
+
+    // Enter a search term on the first card selector
+    await page
+      .locator("label")
+      .filter({ hasText: /first card:/i })
+      .getByLabel("Open popup")
+      .click();
+
+    // Confirm there are no options being displayed
+    expect(await page.locator("option").all()).toHaveLength(0);
+
+    // Assert a proper message is displayed
+    expect(page.getByText(/no graphics cards were found/i)).toBeVisible();
   });
 
   test.afterAll(async ({ request }) => {
