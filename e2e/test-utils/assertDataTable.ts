@@ -33,7 +33,11 @@ export async function assertGpuData(page: Page, gpu: NewGpu) {
   await assertDataRow(page, "Cores", String(gpu.cores));
   await assertDataRow(page, "TMUs", String(gpu.tmus));
   await assertDataRow(page, "ROPs", String(gpu.rops));
-  await assertDataRow(page, "VRAM", String(`${formatVramAmount(gpu)} ${gpu.memtype}`));
+  await assertDataRow(
+    page,
+    "VRAM",
+    String(`${formatVramAmount(gpu)} ${gpu.memtype}`),
+  );
   await assertDataRow(page, "Bus Width", String(`${gpu.bus} bit`));
 
   // Assert the clock speeds rows are correct

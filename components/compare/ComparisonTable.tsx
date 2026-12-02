@@ -109,7 +109,8 @@ export default function ComparisonTable({
     if (firstGpuData && firstMemClock > 0) {
       setFirstOverride({
         slug: firstGpuData.slug || "",
-        boostclock: firstBoostClock > 0 ? firstBoostClock : firstClocks.boostclock,
+        boostclock:
+          firstBoostClock > 0 ? firstBoostClock : firstClocks.boostclock,
         memclock: firstMemClock,
       });
     }
@@ -126,7 +127,8 @@ export default function ComparisonTable({
     if (secondGpuData && secondMemClock > 0) {
       setSecondOverride({
         slug: secondGpuData.slug || "",
-        boostclock: secondBoostClock > 0 ? secondBoostClock : secondClocks.boostclock,
+        boostclock:
+          secondBoostClock > 0 ? secondBoostClock : secondClocks.boostclock,
         memclock: secondMemClock,
       });
     }
