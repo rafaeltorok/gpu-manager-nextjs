@@ -4,16 +4,22 @@ import { sampleData } from "../../data/sampleData";
 // Utils
 import formatVramAmount from "@/utils/formatVramAmount";
 import calculatePerformance from "@/utils/calculatePerformance";
-import getRawPerformance from "@/utils/getRawPerformance";
-import getPercentage from "@/utils/getPercentage";
 
 // Helper functions
-import { selectCardsForComparison, assertComparisonRow, assertPercentageDifference } from "../../test-utils/comparisonPage";
+import {
+  selectCardsForComparison,
+  assertComparisonRow,
+  assertPercentageDifference,
+  assertAllPercentageDifferences,
+  assertSpecsPercentageDifferences,
+  assertClocksPercentageDifferences,
+  assertPerformancePercentageDifferences,
+} from "../../test-utils/comparisonPage";
 
 // Tests
 test.describe("the comparison table", () => {
   test.beforeAll(async ({ request }) => {
-    // Reset the database before running adding the sample data
+    // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
 
@@ -42,7 +48,7 @@ test.describe("the comparison table", () => {
       const firstGpu = sampleData[0];
       const secondGpu = sampleData[1];
 
-      // Select both cards for comparison
+      // Select both cards for the comparison
       await selectCardsForComparison(page, firstGpu, secondGpu);
 
       // Wait for the comparison to finish loading
@@ -73,7 +79,7 @@ test.describe("the comparison table", () => {
       const firstCardPerformance = calculatePerformance(firstGpu);
       const secondCardPerformance = calculatePerformance(secondGpu);
 
-      // Select both cards for comparison
+      // Select both cards for the comparison
       await selectCardsForComparison(page, firstGpu, secondGpu);
 
       // Wait for the comparison to finish loading
@@ -92,73 +98,139 @@ test.describe("the comparison table", () => {
       const firstGpu = sampleData[0];
       const secondGpu = sampleData[1];
 
-      // Select both cards for comparison
+      // Select both cards for the comparison
       await selectCardsForComparison(page, firstGpu, secondGpu);
 
       // Wait for the comparison to finish loading
       await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
 
-      // Calculate the percentage differences
-      const coresDifference = getPercentage(firstGpu.cores, secondGpu.cores);
-      const tmusDifference = getPercentage(firstGpu.tmus, secondGpu.tmus);
-      const ropsDifference = getPercentage(firstGpu.rops, secondGpu.rops);
-      const vramDifference = getPercentage(firstGpu.vram, secondGpu.vram);
-      const busDifference = getPercentage(firstGpu.bus, secondGpu.bus);
-
-      // Confirm each specification difference has the correct value on it
-      await assertPercentageDifference(page, "Cores", coresDifference);
-      await assertPercentageDifference(page, "TMUs", tmusDifference);
-      await assertPercentageDifference(page, "ROPs", ropsDifference);
-      await assertPercentageDifference(page, "VRAM", vramDifference);
-      await assertPercentageDifference(page, "Bus Width", busDifference);
+      // Assert the specifications differences are correct
+      await assertSpecsPercentageDifferences(page, firstGpu, secondGpu);
     });
 
     test("the difference between clock speeds should be correctly displayed", async({ page }) => {
       const firstGpu = sampleData[0];
       const secondGpu = sampleData[1];
 
-      // Select both cards for comparison
+      // Select both cards for the comparison
       await selectCardsForComparison(page, firstGpu, secondGpu);
 
       // Wait for the comparison to finish loading
       await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
 
-      // Calculate the percentage differences
-      const baseClockDifference = getPercentage(firstGpu.baseclock, secondGpu.baseclock);
-      const boostClockDifference = getPercentage(firstGpu.boostclock, secondGpu.boostclock);
-      const memClockDifference = getPercentage(firstGpu.memclock, secondGpu.memclock);
-
-      // Confirm each clock speed difference has the correct value on it
-      await assertPercentageDifference(page, "Base Clock", baseClockDifference);
-      await assertPercentageDifference(page, "Boost Clock", boostClockDifference);
-      await assertPercentageDifference(page, "Memory Clock", memClockDifference);
+      // Assert the clock speeds differences are correct
+      await assertClocksPercentageDifferences(page, firstGpu, secondGpu);
     });
 
     test("the difference between the theoretical performance fields should be correctly displayed", async({ page }) => {
       const firstGpu = sampleData[0];
       const secondGpu = sampleData[1];
 
-      // Select both cards for comparison
+      // Select both cards for the comparison
       await selectCardsForComparison(page, firstGpu, secondGpu);
 
       // Wait for the comparison to finish loading
       await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
 
-      // Calculate the performance for each card
-      const firstCardPerformance = getRawPerformance(firstGpu);
-      const secondCardPerformance = getRawPerformance(secondGpu);
+      // Assert the theoretical performance differences are correct
+      await assertPerformancePercentageDifferences(page, firstGpu, secondGpu);
+    });
 
-      // Calculate the percentage differences
-      const fp32Difference = getPercentage(firstCardPerformance[0], secondCardPerformance[0]);
-      const textureRateDifference = getPercentage(firstCardPerformance[1], secondCardPerformance[1]);
-      const pixelRateDifference = getPercentage(firstCardPerformance[2], secondCardPerformance[2]);
-      const bandwidthDifference = getPercentage(firstCardPerformance[3], secondCardPerformance[3]);
+    test("swapping the cards positions should also affect the percentage differences values", async({ page }) => {
+      const firstGpu = sampleData[0];
+      const secondGpu = sampleData[1];
 
-      // Confirm each clock speed difference has the correct value on it
-      await assertPercentageDifference(page, "FP32(float)", fp32Difference);
-      await assertPercentageDifference(page, "Texture Rate", textureRateDifference);
-      await assertPercentageDifference(page, "Pixel Rate", pixelRateDifference);
-      await assertPercentageDifference(page, "Bandwidth", bandwidthDifference);
+      // Select both cards for the comparison
+      await selectCardsForComparison(page, firstGpu, secondGpu);
+
+      // Wait for the comparison to finish loading
+      await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
+
+      // Click on the Swap button
+      await page.getByRole("form", { name: "Cards comparison selection" })
+        .getByRole("button", { name: /swap/i })
+        .click();
+
+      // Wait for the comparison to finish loading
+      await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
+
+      // Assert all of the percentage differences are correct for the swapped cards
+      await assertAllPercentageDifferences(page, secondGpu, firstGpu);
+    });
+
+    test("choosing the same card twice should display all of the percentage differences as 0%", async({ page }) => {
+      const firstGpu = sampleData[0];
+
+      // Select both cards for the comparison
+      await selectCardsForComparison(page, firstGpu, firstGpu);
+
+      // Wait for the comparison to finish loading
+      await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
+
+      // Assert all of the percentage differences are set to 0%
+      await assertAllPercentageDifferences(page, firstGpu, firstGpu);
+    });
+
+    test("choosing only one card should display all of the percentage differences as N/A", async({ page }) => {
+      const firstGpu = sampleData[0];
+
+      // Open the first card selector
+      await page.locator("label").filter({ hasText: /first card:/i }).getByLabel("Open popup").click();
+
+      // Select only the first card
+      await (page.getByRole("option", { name: `${firstGpu.manufacturer} ${firstGpu.gpuline} ${firstGpu.model}` })).click();
+
+      // Click on the confirm button
+      await page.getByRole("form", { name: "Cards comparison selection" })
+          .getByRole("button", { name: /confirm/i })
+          .click();
+
+      // Wait for the comparison to finish loading
+      await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
+
+      // Assert all of the percentage differences are set to N/A
+      await assertPercentageDifference(page, "Cores", "N/A");
+      await assertPercentageDifference(page, "TMUs", "N/A");
+      await assertPercentageDifference(page, "ROPs", "N/A");
+      await assertPercentageDifference(page, "VRAM", "N/A");
+      await assertPercentageDifference(page, "Bus Width", "N/A");
+
+      await assertPercentageDifference(page, "Base Clock", "N/A");
+      await assertPercentageDifference(page, "Boost Clock", "N/A");
+      await assertPercentageDifference(page, "Memory Clock", "N/A");
+
+      await assertPercentageDifference(page, "FP32(float)", "N/A");
+      await assertPercentageDifference(page, "Texture Rate", "N/A");
+      await assertPercentageDifference(page, "Pixel Rate", "N/A");
+      await assertPercentageDifference(page, "Bandwidth", "N/A");
+    });
+
+    test("small percentage differences should be rounded to a single decimal case", async({ page }) => {
+      const firstGpu = sampleData[8];
+      const secondGpu = sampleData[9];
+
+      // Select both cards for the comparison
+      await selectCardsForComparison(page, firstGpu, secondGpu);
+
+      // Wait for the comparison to finish loading
+      await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
+
+      // Assert a small percentage difference is rounded to a single decimal case
+      await assertPercentageDifference(page, "Texture Rate", "-0,2%");
+    });
+
+    test("percentage differences with more than 2 digits should be rounded to integer values", async({ page }) => {
+      const firstGpu = sampleData[8];
+      const secondGpu = sampleData[9];
+
+      // Select both cards for the comparison
+      await selectCardsForComparison(page, firstGpu, secondGpu);
+
+      // Wait for the comparison to finish loading
+      await expect(page.getByText(/loading comparison, please wait/i)).not.toBeVisible();
+
+      // Assert the percentage difference has been rounded to the nearest integer value
+      await assertPercentageDifference(page, "Bandwidth", "+13%");
     });
   });
 
