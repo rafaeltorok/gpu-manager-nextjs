@@ -144,10 +144,10 @@ test.describe("the comparison selector", () => {
       .fill("unavailable");
 
     // Confirm there are no options being displayed
-    expect(await page.locator("option").all()).toHaveLength(0);
+    await expect(page.getByRole("option")).toHaveCount(0);
 
     // Assert a proper message is displayed
-    expect(page.getByText(/no graphics cards were found/i)).toBeVisible();
+    await expect(page.getByText(/no graphics cards were found/i)).toBeVisible();
   });
 
   test("the selected cards should be present within the URL params", async ({
@@ -298,10 +298,10 @@ test.describe("the comparison selector", () => {
       .click();
 
     // Confirm there are no options being displayed
-    expect(await page.locator("option").all()).toHaveLength(0);
+    await expect(page.getByRole("option")).toHaveCount(0);
 
     // Assert a proper message is displayed
-    expect(page.getByText(/no graphics cards were found/i)).toBeVisible();
+    await expect(page.getByText(/no graphics cards were found/i)).toBeVisible();
   });
 
   test.afterAll(async ({ request }) => {
