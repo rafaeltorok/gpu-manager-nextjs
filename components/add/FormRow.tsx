@@ -27,7 +27,7 @@ export default function FormRow({
       >
         <span className="w-[90%] mx-auto mb-0">{label}</span>
         <input
-          className={`w-[80%] mx-auto bg-black mb-1 p-0.5 border-1 border-gray-700 ${errors && "border-red-500"}`}
+          className={`w-[80%] h-[50px] sm:h-[35px] mx-auto bg-black mb-1 p-0.5 border-1 border-gray-700 ${errors && "border-red-500"}`}
           id={name}
           type={type}
           name={name}

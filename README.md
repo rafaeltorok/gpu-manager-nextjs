@@ -30,6 +30,7 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 <div style="display: flex; gap: 1rem;">
   <img src="./img/gpu-manager-list-view.png" alt="GPU Manager cards list" width="400"/>
   <img src="./img/gpu-manager-data-view.png" alt="Full card information page" width="400"/>
+  <img src="./img/gpu-manager-comparison-view.png" alt="Card comparison page" width="400"/>
 </div>
 
 #### Mobile web UI
@@ -37,6 +38,7 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 <div style="display: flex; gap: 1rem;">
   <img src="./img/mobile-gpu-manager-list-view.png" alt="GPU Manager cards list on mobile" width="250"/>
   <img src="./img/mobile-gpu-manager-data-view.png" alt="Full card information page on mobile" width="250"/>
+  <img src="./img/mobile-gpu-manager-comparison-view.png" alt="Card comparison page on mobile" width="250"/>
 </div>
 
 

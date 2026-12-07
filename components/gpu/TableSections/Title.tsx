@@ -28,15 +28,15 @@ export default function Title({
       {editMode ? (
         <div
           className={`
-            flex-col sm:flex-row
-            w-full sm:w-[75%]
-            mx-auto
+            flex flex-col sm:flex-row
+            w-full
+            mx-auto my-0
             text-white
           `}
         >
           <input
             name="manufacturer"
-            className="bg-black/50 text-center sm:w-1/3 border-1 border-gray-600 rounded"
+            className="bg-black/50 text-center sm:w-1/3 border-1 border-gray-600 rounded h-[50px] sm:h-[40px]"
             type="text"
             value={gpuData.manufacturer || ""}
             onChange={(e) => {
@@ -50,7 +50,7 @@ export default function Title({
           />
           <input
             name="gpuline"
-            className="bg-black/50 text-center sm:w-1/3 border-1 border-gray-600 rounded"
+            className="bg-black/50 text-center sm:w-1/3 border-1 border-gray-600 rounded h-[50px] sm:h-[40px]"
             type="text"
             value={gpuData.gpuline || ""}
             onChange={(e) =>
@@ -59,7 +59,7 @@ export default function Title({
           />
           <input
             name="model"
-            className="bg-black/50 text-center sm:w-1/3 border-1 border-gray-600 rounded"
+            className="bg-black/50 text-center sm:w-1/3 border-1 border-gray-600 rounded h-[50px] sm:h-[40px]"
             type="text"
             value={gpuData.model || ""}
             onChange={(e) => {
@@ -70,7 +70,7 @@ export default function Title({
           />
         </div>
       ) : (
-        <div>
+        <div className="text-3xl">
           {gpuData.manufacturer} {gpuData.gpuline} {gpuData.model}
         </div>
       )}

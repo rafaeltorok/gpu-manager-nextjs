@@ -79,7 +79,8 @@ export default async function Page({
       <Link
         href={"/gpus"}
         className="
-          w-[300px]
+          flex items-center justify-center
+          w-[300px] h-[65px] sm:h-[50px]
           block
           mx-auto text-center
           py-2 mb-5 mt-2

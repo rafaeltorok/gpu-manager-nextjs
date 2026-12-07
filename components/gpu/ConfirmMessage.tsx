@@ -55,14 +55,15 @@ export default function ConfirmMessage({
           Remove <q className={`${gpuClass}`}>{fullModelName}</q> from the list?
         </p>
 
-        <div className="flex flex-col sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-1">
           <button
             type="button"
             className="
-              w-full
+              w-full h-[70px] sm:h-[50px]
               border-2 border-gray-600 rounded-xl
               p-2
               hover:bg-gray-700 active:bg-gray-700
+              cursor-pointer
             "
             onClick={() => {
               setOpenModal(false);
@@ -75,10 +76,11 @@ export default function ConfirmMessage({
             type="button"
             autoFocus
             className="
-              w-full
+              w-full h-[70px] sm:h-[50px]
               border-2 border-gray-600 rounded-xl
               p-2
               hover:bg-gray-700 active:bg-gray-700
+              cursor-pointer
             "
             onClick={() => setOpenModal(false)}
           >

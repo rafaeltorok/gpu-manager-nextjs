@@ -46,11 +46,12 @@ export default function DialogMessage({ messages, ref }: DialogMessageProps) {
         type="button"
         autoFocus
         className="
-          w-full
+          w-full h-[50px]
           border-2 border-gray-600 rounded-xl
           p-2
           hover:bg-gray-700 active:bg-gray-700
           mx-auto mt-2
+          cursor-pointer
         "
         onClick={() => ref.current?.close()}
       >
