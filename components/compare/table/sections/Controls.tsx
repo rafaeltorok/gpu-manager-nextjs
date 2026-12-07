@@ -26,7 +26,7 @@ export default function Controls({
               key="confirm"
               type="submit"
               className="
-                w-1/2
+                w-1/2 h-[70px] sm:h-[50px]
                 px-1 py-1
                 bg-black/50
                 border-1 border-gray-700
@@ -41,7 +41,7 @@ export default function Controls({
               key="cancel"
               type="button"
               className="
-                w-1/2
+                w-1/2 h-[70px] sm:h-[50px]
                 px-1 py-1
                 bg-black/50
                 border-1 border-gray-700
@@ -60,7 +60,7 @@ export default function Controls({
               key="edit"
               type="button"
               className="
-                w-1/2
+                w-1/2 h-[70px] sm:h-[50px]
                 px-1 py-1
                 bg-black/50
                 border-1 border-gray-700
@@ -76,7 +76,7 @@ export default function Controls({
               key="reset"
               type="button"
               className="
-                w-1/2
+                w-1/2 h-[70px] sm:h-[50px]
                 px-1 py-1
                 bg-black/50
                 border-1 border-gray-700

@@ -22,7 +22,7 @@ export default function Limit() {
     <div>
       <label htmlFor="limit-choice">Items per page:</label>
       <select
-        className="bg-black color-white border border-gray-700 rounded px-1 ml-2 mt-2"
+        className="bg-black color-white border border-gray-700 rounded px-1 ml-2 mt-2 h-[40px] sm:h-[30px]"
         name="limit-choice"
         id="limit-choice"
         defaultValue={searchParams.get("limit")?.toString() || "8"}

@@ -140,8 +140,9 @@ export default function AddForm() {
         <button
           type="submit"
           className="
-            w-full
-            mt-1
+            flex items-center justify-center
+            w-[80%] h-[70px] sm:h-[50px]
+            mt-2 mx-auto
             px-1 py-1
             bg-black/50 active:bg-gray-700 hover:bg-gray-900 disabled:bg-black
             disabled:text-gray-700

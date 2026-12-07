@@ -23,19 +23,19 @@ export default function Controls({
   return (
     <div
       className="
-      flex flex-col
-      sm:flex-row
-      w-full
-      my-1
-      font-bold
-      gap-1"
+        flex flex-col gap-1 sm:flex-row
+        w-full
+        my-1
+        font-bold
+        gap-1
+      "
     >
       {/* Override mode - Allows temporarily modifying the clock speeds */}
       {!editMode && (
         <button
           key="override-button"
           className="
-            w-full
+            w-full h-[60px] sm:h-[50px]
             px-1 py-1
             bg-black/50
             border-1 border-gray-700
@@ -63,7 +63,7 @@ export default function Controls({
             <button
               key="save-button"
               className="
-                w-full
+                w-full h-[60px] sm:h-[50px]
                 px-1 py-1
                 bg-black/50
                 border-1 border-gray-700
@@ -79,7 +79,7 @@ export default function Controls({
             <button
               key="edit-button"
               className="
-                w-full
+                w-full h-[60px] sm:h-[50px]
                 px-1 py-1
                 bg-black/50
                 border-1 border-gray-700
@@ -101,7 +101,7 @@ export default function Controls({
         <button
           key="reset-cancel-button"
           className="
-            w-full
+            w-full h-[60px] sm:h-[50px]
             px-1 py-1
             bg-black/50
             border-1 border-gray-700
@@ -122,7 +122,7 @@ export default function Controls({
         <button
           key="remove-button"
           className="
-            w-full
+            w-full h-[60px] sm:h-[50px]
             px-1 py-1
             bg-black/50
             border-1 border-gray-700

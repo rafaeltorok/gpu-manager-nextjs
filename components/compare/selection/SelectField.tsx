@@ -41,7 +41,7 @@ export default function SelectField({
     >
       <label htmlFor={`${order}-search`}>
         {label}
-        <Combobox.InputGroup className="flex w-full border-2 border-gray-700 rounded p-1">
+        <Combobox.InputGroup className="flex w-full border-2 border-gray-700 rounded p-1 h-[60px] sm:h-[50px]">
           <Combobox.Input
             id={`${order}-search`}
             type="search"
