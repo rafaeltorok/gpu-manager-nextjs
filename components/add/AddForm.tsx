@@ -148,6 +148,7 @@ export default function AddForm() {
             font-bold
             border-1 border-gray-700 disabled:border-gray-900
             rounded
+            cursor-pointer
           "
         >
           Add

@@ -135,6 +135,7 @@ export default function Selection({ gpus }: SelectionProps) {
             border-2 border-gray-600 rounded-xl
             p-2
             bg-black/50 hover:bg-gray-700 active:bg-gray-700
+            cursor-pointer
           "
         >
           Confirm
@@ -147,6 +148,7 @@ export default function Selection({ gpus }: SelectionProps) {
             border-2 border-gray-600 rounded-xl
             p-1
             bg-black/50 hover:bg-gray-700 active:bg-gray-700
+            cursor-pointer
           "
           onClick={() => handleSwap()}
         >

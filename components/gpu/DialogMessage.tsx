@@ -51,6 +51,7 @@ export default function DialogMessage({ messages, ref }: DialogMessageProps) {
           p-2
           hover:bg-gray-700 active:bg-gray-700
           mx-auto mt-2
+          cursor-pointer
         "
         onClick={() => ref.current?.close()}
       >

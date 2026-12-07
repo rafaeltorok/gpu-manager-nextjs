@@ -32,6 +32,7 @@ export default function Controls({
                 border-1 border-gray-700
                 hover:bg-gray-800 active:bg-gray-800
                 rounded-xl
+                cursor-pointer
               "
             >
               Confirm
@@ -46,6 +47,7 @@ export default function Controls({
                 border-1 border-gray-700
                 hover:bg-gray-800 active:bg-gray-800
                 rounded-xl
+                cursor-pointer
               "
               onClick={() => setEditMode(false)}
             >
@@ -64,6 +66,7 @@ export default function Controls({
                 border-1 border-gray-700
                 hover:bg-gray-800 active:bg-gray-800
                 rounded-xl
+                cursor-pointer
               "
               onClick={() => setEditMode(true)}
             >
@@ -79,6 +82,7 @@ export default function Controls({
                 border-1 border-gray-700
                 hover:bg-gray-800 active:bg-gray-800
                 rounded-xl
+                cursor-pointer
               "
               onClick={() => handleClocksReset()}
             >

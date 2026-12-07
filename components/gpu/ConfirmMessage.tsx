@@ -63,6 +63,7 @@ export default function ConfirmMessage({
               border-2 border-gray-600 rounded-xl
               p-2
               hover:bg-gray-700 active:bg-gray-700
+              cursor-pointer
             "
             onClick={() => {
               setOpenModal(false);
@@ -79,6 +80,7 @@ export default function ConfirmMessage({
               border-2 border-gray-600 rounded-xl
               p-2
               hover:bg-gray-700 active:bg-gray-700
+              cursor-pointer
             "
             onClick={() => setOpenModal(false)}
           >

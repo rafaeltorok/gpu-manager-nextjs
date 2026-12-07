@@ -41,6 +41,7 @@ export default function Controls({
             border-1 border-gray-700
             hover:bg-gray-800 active:bg-gray-800
             rounded-xl
+            cursor-pointer
           "
           type="button"
           onClick={() => {
@@ -68,6 +69,7 @@ export default function Controls({
                 border-1 border-gray-700
                 hover:bg-gray-800 active:bg-gray-800
                 rounded-xl
+                cursor-pointer
               "
               type="submit"
             >
@@ -83,6 +85,7 @@ export default function Controls({
                 border-1 border-gray-700
                 hover:bg-gray-800 active:bg-gray-800
                 rounded-xl
+                cursor-pointer
               "
               type="button"
               onClick={() => setEditMode(true)}
@@ -104,6 +107,7 @@ export default function Controls({
             border-1 border-gray-700
             hover:bg-gray-800 active:bg-gray-800
             rounded-xl
+            cursor-pointer
           "
           type="button"
           onClick={() => {
@@ -124,6 +128,7 @@ export default function Controls({
             border-1 border-gray-700
             hover:bg-gray-800 active:bg-gray-800
             rounded-xl
+            cursor-pointer
           "
           type="button"
           onClick={() => setOpenModal(true)}
