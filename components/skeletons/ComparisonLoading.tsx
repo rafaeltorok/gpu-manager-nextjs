@@ -15,6 +15,7 @@ export default function ComparisonLoading() {
       {/* Wrapper for the comparison selection form */}
       <div
         className="
+          max-w-[90%]
           w-full sm:w-[400px]
           mt-2 mb-10 mx-auto
         "
@@ -106,7 +107,7 @@ export default function ComparisonLoading() {
 
 function renderSelectionField() {
   return (
-    <div className="flex bg-gray-600 dark:bg-gray-900/75 rounded h-[45px]" />
+    <div className="flex bg-gray-600 dark:bg-gray-900/75 rounded h-[65px] sm:h-[50px]" />
   );
 }
 
