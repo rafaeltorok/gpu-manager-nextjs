@@ -12,7 +12,7 @@
     "start:e2e": "E2E=true next start",
     "lint": "eslint",
     "test": "npx vitest run ./components/__tests__",
-    "test:api": "TEST=true vitest run --maxWorkers=1 ./tests/integration --config ./vitest.api.config.mjs",
+    "test:api": "npm run build && start-server-and-test start:test http://localhost:3000/api/gpus 'vitest run --maxWorkers=1 ./tests/integration --config ./vitest.api.config.mjs'",
     "e2e": "npx playwright test",
     "e2e:ui": "npx playwright test --ui",
     "coverage": "npx vitest run --coverage.enabled --coverage.include='components/**'"
@@ -47,6 +47,7 @@
     "eslint-config-next": "16.3.0",
     "jsdom": "^29.1.1",
     "prettier": "^3.9.6",
+    "start-server-and-test": "^3.0.13",
     "supertest": "^7.2.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^5",
