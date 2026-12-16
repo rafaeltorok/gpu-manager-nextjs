@@ -167,24 +167,14 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 
 - Run **all** test suites
   ```bash
-  npm run test -- ./tests/integration
-  ```
-
-- Run a **single** test suite
-  ```bash
-  npm run test -- ./tests/integration/get_route.test.ts
+  npm run test:api
   ```
 
 ### Component tests
 
-- Install dependencies
-  ```bash
-  npm ci
-  ```
-
 - Run the test suites
   ```bash
-  npm run test -- ./components/__tests__
+  npm run test
   ```
 
 - (**OPTIONAL**) Get the current test coverage
@@ -216,12 +206,12 @@ You can test the Github actions workflows locally by using the [act↗](https://
 
 - E2E Playwright workflow
   ```bash
-  act push -W ./.github/workflows/playwright.yml -s E2E_MONGODB_URI="<your_mongodb_test_uri" --pull=false
+  act push -W ./.github/workflows/playwright.yml -s E2E_MONGODB_URI="<your_mongodb_test_uri>" --pull=false
   ```
 
 - API Integration tests workflow
   ```bash
-  act push -W ./.github/workflows/api-integration-tests.yml -s TEST_MONGODB_URI="<your_mongodb_test_uri" --pull=false
+  act push -W ./.github/workflows/api-integration-tests.yml -s TEST_MONGODB_URI="<your_mongodb_test_uri>" --pull=false
   ```
 
 - Component tests workflow
