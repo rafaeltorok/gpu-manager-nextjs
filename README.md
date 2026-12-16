@@ -153,19 +153,7 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 
 ### API Integration tests
 
-- Start the app in testing mode
-  
-  - With hot reloading
-    ```bash
-    npm run dev:test
-    ```
-
-  - Using the production build
-    ```bash
-    npm run build && npm run start:test
-    ```
-
-- Run **all** test suites
+- Run the test suites
   ```bash
   npm run test:api
   ```
