@@ -33,30 +33,30 @@ export default function GpuList({
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       // Left arrow key
-      if (event.key === "ArrowLeft" && currentPage > 1) {
+      if (event.key === "ArrowLeft" && currentPage > 1 && !isPending) {
         navigate(currentPage - 1);
       }
 
       // Right arrow key
-      if (event.key === "ArrowRight" && currentPage < totalPages) {
+      if (event.key === "ArrowRight" && currentPage < totalPages && !isPending) {
         navigate(currentPage + 1);
       }
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [currentPage, totalPages, navigate]);
+  }, [currentPage, totalPages, navigate, isPending]);
 
   // Handles the Touch screen swipe to change the page
   const swipeHandler = useSwipeable({
     onSwiped: (eventData: SwipeEventData) => {
       // Previous page
-      if (eventData.dir === "Right" && currentPage > 1) {
+      if (eventData.dir === "Right" && currentPage > 1 && !isPending) {
         navigate(currentPage - 1);
       }
 
       // Next page
-      if (eventData.dir === "Left" && currentPage < totalPages) {
+      if (eventData.dir === "Left" && currentPage < totalPages && !isPending) {
         navigate(currentPage + 1);
       }
     },
@@ -64,7 +64,11 @@ export default function GpuList({
   });
 
   return (
-    <div className="flex flex-col gap-1 relative" {...swipeHandler}>
+    <div
+      data-testid="gpu-list-container"
+      className="flex flex-col gap-1 relative"
+      {...swipeHandler}
+    >
       {paginatedGpus.map((gpu) => (
         <Link
           key={gpu.id}
