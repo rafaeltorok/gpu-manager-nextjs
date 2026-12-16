@@ -6,7 +6,8 @@
 - [Usage](#usage)
 - [API Requests](#api-requests)
 - [Tests](#tests)
-  - [Integration tests](#integration-tests)
+  - [API Integration tests](#api-integration-tests)
+  - [Component tests](#component-tests)
   - [E2E tests](#e2e-tests)
 - [Workflows](#workflows)
 
@@ -150,7 +151,7 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 
 ## Tests
 
-### Integration tests
+### API Integration tests
 
 - Start the app in testing mode
   
@@ -164,14 +165,31 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
     npm run build && npm run start:test
     ```
 
-- Run all test suites
+- Run **all** test suites
   ```bash
-  npm run test
+  npm run test -- ./tests/integration
   ```
 
-- Run a single test suite
+- Run a **single** test suite
   ```bash
   npm run test -- ./tests/integration/get_route.test.ts
+  ```
+
+### Component tests
+
+- Install dependencies
+  ```bash
+  npm ci
+  ```
+
+- Run the test suites
+  ```bash
+  npm run test -- ./components/__tests__
+  ```
+
+- (**OPTIONAL**) Get the current test coverage
+  ```bash
+  npm run coverage -- ./components
   ```
 
 ### E2E tests
@@ -196,7 +214,17 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 
 You can test the Github actions workflows locally by using the [act↗](https://github.com/nektos/act) tool.
 
-- Running the E2E Playwright workflow
+- E2E Playwright workflow
   ```bash
   act push -W ./.github/workflows/playwright.yml -s E2E_MONGODB_URI="<your_mongodb_test_uri" --pull=false
+  ```
+
+- API Integration tests workflow
+  ```bash
+  act push -W ./.github/workflows/api-integration-tests.yml -s TEST_MONGODB_URI="<your_mongodb_test_uri" --pull=false
+  ```
+
+- Component tests workflow
+  ```bash
+  act push -W ./.github/workflows/component-tests.yml --pull=false
   ```
