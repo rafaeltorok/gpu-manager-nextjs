@@ -8,6 +8,7 @@ jobs:
   server-tests:
     runs-on: ubuntu-latest
     env:
+      TEST: "true"
       TEST_MONGODB_URI: ${{ secrets.TEST_MONGODB_URI }}
     steps:
       - uses: actions/checkout@v6
@@ -17,9 +18,6 @@ jobs:
       
       - name: Install dependencies
         run: npm install
-
-      - name: Start server in test mode
-        run: npm run build && npm run start:test
       
       - name: Run tests
         run: npm run test:api
