@@ -17,6 +17,9 @@ jobs:
       
       - name: Install dependencies
         run: npm install
+
+      - name: Start server in test mode
+        run: npm run build && npm run start:test
       
       - name: Run tests
-        run: npm run test -- ./tests/integration
+        run: npm run test:api
