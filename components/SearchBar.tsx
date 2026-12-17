@@ -27,6 +27,7 @@ export default function SearchBar() {
   return (
     <div>
       <input
+        aria-label="Search bar"
         className="bg-black p-4 mx-auto my-2 rounded border-1 border-gray-700"
         type="search"
         placeholder="Search model name..."
