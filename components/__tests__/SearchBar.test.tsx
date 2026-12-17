@@ -1,6 +1,7 @@
 import { describe, test, expect, beforeEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import navigationMock from "./test-utils/navigationMock";
 
 // Component
 import SearchBar from "../SearchBar";
@@ -8,16 +9,7 @@ import SearchBar from "../SearchBar";
 // Global variables
 let user: ReturnType<typeof userEvent.setup>;
 
-// Mock the Next.js router
-const navigationMock = vi.hoisted(() => {
-  return {
-    // Mock only the necessary Next.js router values
-    useRouter: vi.fn(() => ({ replace: vi.fn() })),
-    usePathname: vi.fn(),
-    useSearchParams: vi.fn(() => new URLSearchParams()),
-  };
-})
-
+// Mocks
 vi.mock('next/navigation', () => ({
   ...navigationMock,
 }));
@@ -46,7 +38,7 @@ describe("the SearchBar component", () => {
     // Enter a search term on the input field
     await user.type(screen.getByRole("searchbox", { name: /search bar/i }), searchTerm);
 
-    // Assert the search bar can be typed on
+    // Assert the search bar contains the correct value on it
     expect(screen.getByRole("searchbox", { name: /search bar/i })).toHaveValue(searchTerm);
   });
 
@@ -59,7 +51,7 @@ describe("the SearchBar component", () => {
     // Render the component
     render(<SearchBar />);
 
-    // Assert the search bar can be typed on
+    // Assert the search bar contains the correct value on it
     expect(screen.getByRole("searchbox", { name: /search bar/i })).toHaveValue("rtx 3060");
   });
 });
