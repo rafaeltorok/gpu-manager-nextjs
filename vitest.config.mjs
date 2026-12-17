@@ -7,6 +7,9 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
+    setupFiles: [
+      "./components/__tests__/setup.ts",
+    ],
     server: {
       deps: {
         // Prevents the GpuList test suite from throwing a TypeError
