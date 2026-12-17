@@ -15,7 +15,7 @@ const navigate = vi.fn();
 let user: ReturnType<typeof userEvent.setup>;
 
 // Tests
-describe("testing the GPU List component", () => {
+describe("the the GpuList component", () => {
   describe("basic component rendering", () => {
     test("a list of GPUs is correctly rendered", () => {
       // Get the first page of GPUs
@@ -37,7 +37,7 @@ describe("testing the GPU List component", () => {
         expect(screen.getByRole("link", {
           // Conditional prevents unnecessary whitespaces on cards who lacks a line field
           name: `${gpu.manufacturer}${gpu.gpuline ? " " + gpu.gpuline : ""} ${gpu.model}`
-        }));
+        })).toBeInTheDocument();
       }
     });
 
@@ -90,7 +90,7 @@ describe("testing the GPU List component", () => {
       );
 
       // Assert the loading spinner is being rendered on the page
-      expect(screen.getByTestId("rotating-lines-loading"));
+      expect(screen.getByTestId("rotating-lines-loading")).toBeInTheDocument();
     });
   });
 
