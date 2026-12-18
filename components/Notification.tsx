@@ -21,6 +21,7 @@ export default function Notification({
 
   return (
     <dialog
+      aria-label="Notification dialog"
       ref={ref}
       onCancel={(e) => e.preventDefault()} // stop Esc from closing it mid-load
       className="
@@ -37,7 +38,7 @@ export default function Notification({
       <p
         className="
           text-xl
-          font-bold-xl
+          font-bold
           p-3
         "
       >
