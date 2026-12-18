@@ -19,6 +19,9 @@ describe("the Limit component", () => {
   beforeEach(() => {
     // Setup the user event
     user = userEvent.setup();
+
+    // Reset the mocks before each test
+    vi.resetAllMocks();
   });
 
   test("the items per page selector should be rendered", () => {
