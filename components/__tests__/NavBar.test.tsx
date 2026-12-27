@@ -12,7 +12,7 @@ describe("the NavBar component", () => {
   describe("basic navigation bar rendering", () => {
     test("all available menu options should be present", () => {
       // Render the component
-      render(<NavBar/>);
+      render(<NavBar />);
 
       // Assert all of the navigation links are being rendered
       expect(screen.getByRole("link", { name: /home/i })).toBeInTheDocument();
