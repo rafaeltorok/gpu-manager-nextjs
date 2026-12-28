@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 // Services
 import { getGpus } from "@/lib/data";
 
@@ -29,6 +31,12 @@ export default async function Page(props: {
   const searchParams = await props.searchParams;
   const query = searchParams?.query;
   const itemsPerPage = Number(searchParams?.limit) || 8;
+
+  // Guards against invalid limit params values
+  if (itemsPerPage < 3 || itemsPerPage > 10) {
+    // Insert the default limit value into the url
+    redirect("/gpus?page=1&limit=8");
+  }
 
   // If the database is empty, display a proper message
   if (gpus.length === 0 && !query) {
