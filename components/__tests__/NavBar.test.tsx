@@ -17,8 +17,12 @@ describe("the NavBar component", () => {
       // Assert all of the navigation links are being rendered
       expect(screen.getByRole("link", { name: /home/i })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /gpus/i })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /compare/i })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /add new/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /compare/i }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("link", { name: /add new/i }),
+      ).toBeInTheDocument();
     });
   });
 
@@ -44,7 +48,9 @@ describe("the NavBar component", () => {
       render(<NavBar />);
 
       // Assert the mobile menu can be toggled
-      const toggleButton = screen.getByRole("button", { name: /toggle mobile menu/i });
+      const toggleButton = screen.getByRole("button", {
+        name: /toggle mobile menu/i,
+      });
       await user.click(toggleButton);
 
       // Confirm the mobile menu items are being rendered alongside the desktop ones
@@ -59,7 +65,9 @@ describe("the NavBar component", () => {
       render(<NavBar />);
 
       // Open the mobile menu
-      const toggleButton = screen.getByRole("button", { name: /toggle mobile menu/i });
+      const toggleButton = screen.getByRole("button", {
+        name: /toggle mobile menu/i,
+      });
       await user.click(toggleButton);
 
       // Confirm the mobile menu items are being rendered alongside the desktop ones
@@ -83,7 +91,9 @@ describe("the NavBar component", () => {
       render(<NavBar />);
 
       // Open the mobile menu
-      const toggleButton = screen.getByRole("button", { name: /toggle mobile menu/i });
+      const toggleButton = screen.getByRole("button", {
+        name: /toggle mobile menu/i,
+      });
       await user.click(toggleButton);
 
       // Confirm the mobile menu items are being rendered alongside the desktop ones

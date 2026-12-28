@@ -29,15 +29,17 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       // Confirm the GPU list is present within the page
       for (const gpu of gpus) {
-        expect(screen.getByRole("link", {
-          // Conditional prevents unnecessary whitespaces on cards who lacks a line field
-          name: `${gpu.manufacturer}${gpu.gpuline ? " " + gpu.gpuline : ""} ${gpu.model}`
-        })).toBeInTheDocument();
+        expect(
+          screen.getByRole("link", {
+            // Conditional prevents unnecessary whitespaces on cards who lacks a line field
+            name: `${gpu.manufacturer}${gpu.gpuline ? " " + gpu.gpuline : ""} ${gpu.model}`,
+          }),
+        ).toBeInTheDocument();
       }
     });
 
@@ -53,7 +55,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       const entriesAmount = screen.getAllByRole("link").length;
@@ -69,7 +71,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       // Assert the amount of list entries is equal to 0
@@ -86,7 +88,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={true}
           navigate={navigate}
-        />
+        />,
       );
 
       // Assert the loading spinner is being rendered on the page
@@ -115,7 +117,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       // Simulate an arrow key press
@@ -137,7 +139,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       // Simulate an arrow key press
@@ -159,7 +161,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       // Simulate an arrow key press
@@ -181,7 +183,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       // Simulate an arrow key press
@@ -203,7 +205,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
-        />
+        />,
       );
 
       // Simulate an arrow key press
@@ -225,7 +227,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={true}
           navigate={navigate}
-        />
+        />,
       );
 
       // Simulate an arrow key press

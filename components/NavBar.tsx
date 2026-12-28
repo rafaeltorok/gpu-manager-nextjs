@@ -15,7 +15,9 @@ export default function NavBar() {
     }
 
     // Avoids leaving inline styles behind if the component unmounts while open
-    return () => { document.body.style.overflow = ""; }
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isNavOpen]);
 
   return (

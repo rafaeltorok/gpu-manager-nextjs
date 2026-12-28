@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 // Services
 import { getGpus } from "@/lib/data";
 
@@ -29,6 +31,12 @@ export default async function Page(props: {
   const searchParams = await props.searchParams;
   const query = searchParams?.query;
   const itemsPerPage = Number(searchParams?.limit) || 8;
+
+  // Guards against invalid limit params values
+  if (itemsPerPage < 3 || itemsPerPage > 10) {
+    // Insert the default limit value into the url
+    redirect("/gpus?page=1&limit=8");
+  }
 
   // If the database is empty, display a proper message
   if (gpus.length === 0 && !query) {
@@ -69,10 +77,21 @@ export default async function Page(props: {
 
   return (
     <main className="my-2 text-center">
+      {/* Cards per page selector */}
       <Limit />
 
       <SearchBar />
 
+      {/* Graphics cards counter / Search results found */}
+      <div className="max-w-[350px] mx-auto my-2">
+        {query?.trim() ? (
+          <p>Search results: {filteredGpus.length}</p>
+        ) : (
+          <p>Available graphics cards: {gpus.length}</p>
+        )}
+      </div>
+
+      {/* Displays the list container, or an UI message when no cards are available */}
       {filteredGpus.length === 0 ? (
         <h3 className="text-center text-xl font-bold mt-10">
           No graphics cards were found...

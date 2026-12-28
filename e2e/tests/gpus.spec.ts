@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { sampleData } from "../data/sampleData";
 
 test.describe("testing the GPU list page", () => {
-  test.beforeAll(async ({ request }) => {
+  test.beforeEach(async ({ page, request }) => {
     // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
@@ -15,14 +15,12 @@ test.describe("testing the GPU list page", () => {
 
       expect(response.ok()).toBeTruthy();
     }
+
+    // Access the GPU list page
+    await page.goto("/gpus");
   });
 
-  test.describe("basic list functionality", () => {
-    test.beforeEach(async ({ page }) => {
-      // Access the GPU list page
-      await page.goto("/gpus");
-    });
-
+  test.describe("list rendering", () => {
     test("the cards should be present within the list", async ({ page }) => {
       // Check if all GPUs from the first page are present on the list
       for (let i = 0; i < 8; i++) {
@@ -37,6 +35,25 @@ test.describe("testing the GPU list page", () => {
       }
     });
 
+    test("should display a message when there are no cards available", async ({
+      page,
+      request,
+    }) => {
+      // Remove all cards from the database
+      const resetResponse = await request.post("/api/tests/reset");
+      expect(resetResponse.ok()).toBeTruthy();
+
+      // Refresh the page
+      await page.goto("/gpus");
+
+      // Assert a proper message is being displayed
+      await expect(
+        page.getByRole("heading", { name: /no graphics cards are available/i }),
+      ).toBeVisible();
+    });
+  });
+
+  test.describe("list functionality", () => {
     test("a card can be clicked on", async ({ page }) => {
       // Click on a graphics card
       await page.getByRole("link", { name: "NVIDIA GeForce RTX 3060" }).click();
@@ -75,8 +92,43 @@ test.describe("testing the GPU list page", () => {
         page.getByRole("link", { name: "NVIDIA GeForce RTX 3060" }),
       ).toBeVisible();
     });
+  });
 
-    test("should display a message when there are no cards available", async ({
+  test.describe("the cards counter", () => {
+    test("the counter should display the total amount of available cards by default", async ({
+      page,
+    }) => {
+      await expect(
+        page.getByText(
+          new RegExp(`available graphics cards: ${sampleData.length}`, "i"),
+        ),
+      ).toBeVisible();
+    });
+
+    test("when there is a search query present, it should display the amount of search results instead", async ({
+      page,
+    }) => {
+      const searchTerm = "rtx";
+
+      // Add a search query into the URL params
+      await page.goto(`/gpus?query=${searchTerm}`);
+
+      // Filter the sample data to get the correct amount of search results
+      const searchResults = sampleData.filter((g) => {
+        return `${g.manufacturer} ${g.gpuline} ${g.model}`
+          .toLowerCase()
+          .includes(searchTerm);
+      });
+
+      // Confirm the correct amount of search results is being displayed
+      await expect(
+        page.getByText(
+          new RegExp(`search results: ${searchResults.length}`, "i"),
+        ),
+      ).toBeVisible();
+    });
+
+    test("when there are no graphics cards available, the counter should not be rendered", async ({
       page,
       request,
     }) => {
@@ -87,10 +139,22 @@ test.describe("testing the GPU list page", () => {
       // Refresh the page
       await page.goto("/gpus");
 
-      // Assert a proper message is being displayed
+      // Assert the counter is not present within the page
       await expect(
-        page.getByRole("heading", { name: /no graphics cards are available/i }),
-      ).toBeVisible();
+        page.getByText(/available graphics cards:/i),
+      ).not.toBeVisible();
+    });
+
+    test("when no search results were found, it should display 0", async ({
+      page,
+    }) => {
+      const searchTerm = "none";
+
+      // Add the search query into the URL params
+      await page.goto(`/gpus?query=${searchTerm}`);
+
+      // Confirm the amount of search results found is being displayed as 0
+      await expect(page.getByText(/search results: 0/i)).toBeVisible();
     });
   });
 
