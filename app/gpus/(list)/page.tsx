@@ -69,10 +69,21 @@ export default async function Page(props: {
 
   return (
     <main className="my-2 text-center">
+      {/* Cards per page selector */}
       <Limit />
 
       <SearchBar />
 
+      {/* Graphics cards counter / Search results found */}
+      <div className="max-w-[350px] mx-auto my-2">
+        {query?.trim() ? (
+          <p>Search results: {filteredGpus.length}</p>
+        ) : (
+          <p>Available graphics cards: {gpus.length}</p>
+        )}
+      </div>
+
+      {/* Displays the list container, or an UI message when no cards are available */}
       {filteredGpus.length === 0 ? (
         <h3 className="text-center text-xl font-bold mt-10">
           No graphics cards were found...

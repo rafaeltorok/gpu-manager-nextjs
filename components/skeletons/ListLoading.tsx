@@ -22,6 +22,16 @@ export default function ListLoading() {
         "
       />
 
+      {/* Cards counter skeleton */}
+      <div
+        className="
+          w-[275px] h-[25px]
+          rounded
+          bg-gray-500/75 dark:bg-gray-800/75
+          mx-auto my-2
+        "
+      />
+
       <div className="min-w-[300px] w-[350px] max-w-[80%] sm:max-w-[350px] mx-auto">
         {/* List items skeleton */}
         <div className="flex flex-col gap-1">
