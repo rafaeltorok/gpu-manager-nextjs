@@ -95,26 +95,43 @@ test.describe("testing the GPU list page", () => {
   });
 
   test.describe("the cards counter", () => {
-    test("the counter should display the total amount of available cards by default", async ({ page }) => {
-      await expect(page.getByText(new RegExp(`available graphics cards: ${sampleData.length}`, "i"))).toBeVisible();
+    test("the counter should display the total amount of available cards by default", async ({
+      page,
+    }) => {
+      await expect(
+        page.getByText(
+          new RegExp(`available graphics cards: ${sampleData.length}`, "i"),
+        ),
+      ).toBeVisible();
     });
 
-    test("when there is a search query present, it should display the amount of search results instead", async ({ page }) => {
+    test("when there is a search query present, it should display the amount of search results instead", async ({
+      page,
+    }) => {
       const searchTerm = "rtx";
-      
+
       // Add a search query into the URL params
       await page.goto(`/gpus?query=${searchTerm}`);
 
       // Filter the sample data to get the correct amount of search results
       const searchResults = sampleData.filter((g) => {
-        return `${g.manufacturer} ${g.gpuline} ${g.model}`.toLowerCase().includes(searchTerm);
+        return `${g.manufacturer} ${g.gpuline} ${g.model}`
+          .toLowerCase()
+          .includes(searchTerm);
       });
 
       // Confirm the correct amount of search results is being displayed
-      await expect(page.getByText(new RegExp(`search results: ${searchResults.length}`, "i"))).toBeVisible();
+      await expect(
+        page.getByText(
+          new RegExp(`search results: ${searchResults.length}`, "i"),
+        ),
+      ).toBeVisible();
     });
 
-    test("when there are no graphics cards available, the counter should not be rendered", async ({ page, request }) => {
+    test("when there are no graphics cards available, the counter should not be rendered", async ({
+      page,
+      request,
+    }) => {
       // Remove all cards from the database
       const resetResponse = await request.post("/api/tests/reset");
       expect(resetResponse.ok()).toBeTruthy();
@@ -123,12 +140,16 @@ test.describe("testing the GPU list page", () => {
       await page.goto("/gpus");
 
       // Assert the counter is not present within the page
-      await expect(page.getByText(/available graphics cards:/i)).not.toBeVisible();
+      await expect(
+        page.getByText(/available graphics cards:/i),
+      ).not.toBeVisible();
     });
 
-    test("when no search results were found, it should display 0", async ({ page }) => {
+    test("when no search results were found, it should display 0", async ({
+      page,
+    }) => {
       const searchTerm = "none";
-      
+
       // Add the search query into the URL params
       await page.goto(`/gpus?query=${searchTerm}`);
 

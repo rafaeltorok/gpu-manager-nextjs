@@ -14,7 +14,7 @@ async function assertPaginationControls(page: Page) {
 }
 
 test.describe("testing the page controls", () => {
-  test.beforeEach(async({ page, request }) => {
+  test.beforeEach(async ({ page, request }) => {
     // Reset the database before adding the sample data
     const resetResponse = await request.post("/api/tests/reset");
     expect(resetResponse.ok()).toBeTruthy();
@@ -48,8 +48,10 @@ test.describe("testing the page controls", () => {
       ).toBeVisible();
 
       // Confirm the first page is the on currently being displayed
-      await expect(page.getByRole(
-        "link", { name: `${sampleData[0].manufacturer} ${sampleData[0].gpuline} ${sampleData[0].model}` })
+      await expect(
+        page.getByRole("link", {
+          name: `${sampleData[0].manufacturer} ${sampleData[0].gpuline} ${sampleData[0].model}`,
+        }),
       ).toBeVisible();
     });
 
@@ -71,9 +73,9 @@ test.describe("testing the page controls", () => {
     test("the next page button works", async ({ page }) => {
       // Assert a card from the second page is not currently visible
       await expect(
-        page.getByRole(
-          "link", { name: `${sampleData[8].manufacturer} ${sampleData[8].gpuline} ${sampleData[8].model}` }
-        ),
+        page.getByRole("link", {
+          name: `${sampleData[8].manufacturer} ${sampleData[8].gpuline} ${sampleData[8].model}`,
+        }),
       ).not.toBeVisible();
 
       // Navigate to the second page
@@ -81,9 +83,9 @@ test.describe("testing the page controls", () => {
 
       // Assert the second page card is now visible
       await expect(
-        page.getByRole(
-          "link", { name: `${sampleData[8].manufacturer} ${sampleData[8].gpuline} ${sampleData[8].model}` }
-        ),
+        page.getByRole("link", {
+          name: `${sampleData[8].manufacturer} ${sampleData[8].gpuline} ${sampleData[8].model}`,
+        }),
       ).toBeVisible();
     });
 
@@ -91,8 +93,10 @@ test.describe("testing the page controls", () => {
       page,
     }) => {
       // Confirm it is currently on the first page
-      await expect(page.getByRole(
-        "link", { name: `${sampleData[0].manufacturer} ${sampleData[0].gpuline} ${sampleData[0].model}` })
+      await expect(
+        page.getByRole("link", {
+          name: `${sampleData[0].manufacturer} ${sampleData[0].gpuline} ${sampleData[0].model}`,
+        }),
       ).toBeVisible();
 
       // Assert the previous page button is disabled and only the next one is active
@@ -110,8 +114,10 @@ test.describe("testing the page controls", () => {
       await page.goto(`/gpus?page=${String(lastPage)}`);
 
       // Confirm it is currently on the last page
-      await expect(page.getByRole(
-        "link", { name: `${lastEntry.manufacturer} ${lastEntry.gpuline} ${lastEntry.model}` })
+      await expect(
+        page.getByRole("link", {
+          name: `${lastEntry.manufacturer} ${lastEntry.gpuline} ${lastEntry.model}`,
+        }),
       ).toBeVisible();
 
       // Assert the next page button is disabled and only the previous one is active
@@ -122,7 +128,7 @@ test.describe("testing the page controls", () => {
     test("both the previous and next page buttons should be disabled when there is only 1 page", async ({
       page,
     }) => {
-      await page.goto("/gpus?query=3060")
+      await page.goto("/gpus?query=3060");
 
       // Confirm the search term is present within the search bar input field
       await expect(
@@ -154,10 +160,14 @@ test.describe("testing the page controls", () => {
       await page.goto(`/gpus?limit=${String(limit)}`);
 
       // Assert the selector has the correct selected value
-      await expect(page.getByLabel(/limit selector/i)).toHaveValue(String(limit));
+      await expect(page.getByLabel(/limit selector/i)).toHaveValue(
+        String(limit),
+      );
 
       // Assert the last page number has changed
-      await expect(page.getByRole("button", { name: String(newNumberOfPages) })).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: String(newNumberOfPages) }),
+      ).toBeVisible();
     });
 
     test("the amount of search results should affect the total number of pages", async ({
@@ -167,7 +177,9 @@ test.describe("testing the page controls", () => {
 
       // Filter the original list based on the search term
       const searchResults = sampleData.filter((g) => {
-        return `${g.manufacturer} ${g.gpuline} ${g.model}`.toLowerCase().includes(searchTerm)
+        return `${g.manufacturer} ${g.gpuline} ${g.model}`
+          .toLowerCase()
+          .includes(searchTerm);
       });
 
       // Calculate the number of pages based on the amount of search results
@@ -183,7 +195,9 @@ test.describe("testing the page controls", () => {
 
       // Assert the amount of pages has changed
       await expect(
-        page.getByLabel(/page controls/i).filter({ hasText: String(newNumberOfPages) }),
+        page
+          .getByLabel(/page controls/i)
+          .filter({ hasText: String(newNumberOfPages) }),
       ).toBeVisible();
     });
 

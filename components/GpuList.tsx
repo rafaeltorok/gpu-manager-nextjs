@@ -38,7 +38,11 @@ export default function GpuList({
       }
 
       // Right arrow key
-      if (event.key === "ArrowRight" && currentPage < totalPages && !isPending) {
+      if (
+        event.key === "ArrowRight" &&
+        currentPage < totalPages &&
+        !isPending
+      ) {
         navigate(currentPage + 1);
       }
     }

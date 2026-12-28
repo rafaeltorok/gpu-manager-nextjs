@@ -10,7 +10,7 @@ import Limit from "../Limit";
 let user: ReturnType<typeof userEvent.setup>;
 
 // Mocks
-vi.mock('next/navigation', () => ({
+vi.mock("next/navigation", () => ({
   ...navigationMock,
 }));
 
@@ -29,7 +29,9 @@ describe("the Limit component", () => {
     render(<Limit />);
 
     // Assert the selector is correctly rendered
-    expect(screen.getByRole("combobox", { name: /limit selector/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("combobox", { name: /limit selector/i }),
+    ).toBeInTheDocument();
   });
 
   test("the default value should be selected at the first render", async () => {
@@ -37,7 +39,9 @@ describe("the Limit component", () => {
     render(<Limit />);
 
     // Assert the correct default value is the one currently selected
-    expect(screen.getByRole("combobox", { name: /limit selector/i })).toHaveValue("8");
+    expect(
+      screen.getByRole("combobox", { name: /limit selector/i }),
+    ).toHaveValue("8");
   });
 
   test("initializes the limit value from the query search params", () => {
@@ -50,7 +54,9 @@ describe("the Limit component", () => {
     render(<Limit />);
 
     // Assert the search bar can be typed on
-    expect(screen.getByRole("combobox", { name: /limit selector/i })).toHaveValue("3");
+    expect(
+      screen.getByRole("combobox", { name: /limit selector/i }),
+    ).toHaveValue("3");
   });
 
   test("a limit option can be selected", async () => {

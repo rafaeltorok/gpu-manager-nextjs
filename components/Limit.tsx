@@ -29,14 +29,30 @@ export default function Limit() {
         defaultValue={searchParams.get("limit")?.toString() || "8"}
         onChange={(e) => handleLimit(e.target.value)}
       >
-        <option data-testid="limit-option" value="3">3</option>
-        <option data-testid="limit-option" value="4">4</option>
-        <option data-testid="limit-option" value="5">5</option>
-        <option data-testid="limit-option" value="6">6</option>
-        <option data-testid="limit-option" value="7">7</option>
-        <option data-testid="limit-option" value="8">8</option>
-        <option data-testid="limit-option" value="9">9</option>
-        <option data-testid="limit-option" value="10">10</option>
+        <option data-testid="limit-option" value="3">
+          3
+        </option>
+        <option data-testid="limit-option" value="4">
+          4
+        </option>
+        <option data-testid="limit-option" value="5">
+          5
+        </option>
+        <option data-testid="limit-option" value="6">
+          6
+        </option>
+        <option data-testid="limit-option" value="7">
+          7
+        </option>
+        <option data-testid="limit-option" value="8">
+          8
+        </option>
+        <option data-testid="limit-option" value="9">
+          9
+        </option>
+        <option data-testid="limit-option" value="10">
+          10
+        </option>
       </select>
     </div>
   );

@@ -10,7 +10,7 @@ import SearchBar from "../SearchBar";
 let user: ReturnType<typeof userEvent.setup>;
 
 // Mocks
-vi.mock('next/navigation', () => ({
+vi.mock("next/navigation", () => ({
   ...navigationMock,
 }));
 
@@ -26,7 +26,9 @@ describe("the SearchBar component", () => {
     render(<SearchBar />);
 
     // Assert the search bar input field is present
-    expect(screen.getByRole("searchbox", { name: /search bar/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("searchbox", { name: /search bar/i }),
+    ).toBeInTheDocument();
   });
 
   test("the input field can be typed on", async () => {
@@ -36,10 +38,15 @@ describe("the SearchBar component", () => {
     render(<SearchBar />);
 
     // Enter a search term on the input field
-    await user.type(screen.getByRole("searchbox", { name: /search bar/i }), searchTerm);
+    await user.type(
+      screen.getByRole("searchbox", { name: /search bar/i }),
+      searchTerm,
+    );
 
     // Assert the search bar contains the correct value on it
-    expect(screen.getByRole("searchbox", { name: /search bar/i })).toHaveValue(searchTerm);
+    expect(screen.getByRole("searchbox", { name: /search bar/i })).toHaveValue(
+      searchTerm,
+    );
   });
 
   test("initializes the search input from the query search params", () => {
@@ -52,6 +59,8 @@ describe("the SearchBar component", () => {
     render(<SearchBar />);
 
     // Assert the search bar contains the correct value on it
-    expect(screen.getByRole("searchbox", { name: /search bar/i })).toHaveValue("rtx 3060");
+    expect(screen.getByRole("searchbox", { name: /search bar/i })).toHaveValue(
+      "rtx 3060",
+    );
   });
 });
