@@ -14,12 +14,14 @@ interface ListContainerProps {
   paginatedGpus: GpuType[];
   currentPage: number;
   totalPages: number;
+  searchQuery: string | undefined;
 }
 
 export default function ListContainer({
   paginatedGpus,
   currentPage,
   totalPages,
+  searchQuery,
 }: ListContainerProps) {
   const { isPending, navigate } = useNavigation();
 
@@ -31,6 +33,7 @@ export default function ListContainer({
         totalPages={totalPages}
         isPending={isPending}
         navigate={navigate}
+        searchQuery={searchQuery}
       />
 
       <footer className="mt-5 flex w-full justify-center">

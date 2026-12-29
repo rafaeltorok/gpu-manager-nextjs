@@ -29,6 +29,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -55,6 +56,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -71,6 +73,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -88,6 +91,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={true}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -117,6 +121,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -139,6 +144,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -161,6 +167,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -183,6 +190,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -205,6 +213,7 @@ describe("the the GpuList component", () => {
           totalPages={1}
           isPending={false}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 
@@ -227,6 +236,7 @@ describe("the the GpuList component", () => {
           totalPages={2}
           isPending={true}
           navigate={navigate}
+          searchQuery=""
         />,
       );
 

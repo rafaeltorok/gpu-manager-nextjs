@@ -33,6 +33,7 @@ interface ComponentProps {
   gpuClass: string;
   previous: GpuType | null;
   next: GpuType | null;
+  searchQuery: string | undefined;
 }
 
 // Client component
@@ -41,6 +42,7 @@ export default function GpuTable({
   gpuClass,
   previous,
   next,
+  searchQuery,
 }: ComponentProps) {
   // Define the table modes
   const [editMode, setEditMode] = useState(false);
@@ -62,6 +64,7 @@ export default function GpuTable({
   // Handle updating the graphics card data
   const [state, formAction, isPending] = useActionState(editGpu, initialState);
 
+  // Instantiate the Next.js Router
   const router = useRouter();
 
   // Get the theoretical performance for the current graphics card
@@ -82,19 +85,27 @@ export default function GpuTable({
       if (!openModal && !overrideMode && !editMode) {
         // Left arrow key
         if (event.key === "ArrowLeft" && previous) {
-          router.push(`/gpus/${previous.slug}`);
+          router.push(
+            searchQuery
+              ? `/gpus/${previous.slug}?query=${encodeURIComponent(searchQuery)}`
+              : `/gpus/${previous.slug}`,
+          );
         }
 
         // Right arrow key
         if (event.key === "ArrowRight" && next) {
-          router.push(`/gpus/${next.slug}`);
+          router.push(
+            searchQuery
+              ? `/gpus/${next.slug}?query=${encodeURIComponent(searchQuery)}`
+              : `/gpus/${next.slug}`,
+          );
         }
       }
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [previous, next, router, openModal, overrideMode, editMode]);
+  }, [previous, next, router, openModal, overrideMode, editMode, searchQuery]);
 
   // Handles displaying validation errors on the dialog component
   useEffect(() => {
@@ -130,12 +141,20 @@ export default function GpuTable({
       if (!openModal && !overrideMode && !editMode) {
         // Previous page
         if (eventData.dir === "Right" && previous) {
-          router.push(`/gpus/${previous.slug}`);
+          router.push(
+            searchQuery
+              ? `/gpus/${previous.slug}?query=${encodeURIComponent(searchQuery)}`
+              : `/gpus/${previous.slug}`,
+          );
         }
 
         // Next page
         if (eventData.dir === "Left" && next) {
-          router.push(`/gpus/${next.slug}`);
+          router.push(
+            searchQuery
+              ? `/gpus/${next.slug}?query=${encodeURIComponent(searchQuery)}`
+              : `/gpus/${next.slug}`,
+          );
         }
       }
     },
@@ -180,7 +199,11 @@ export default function GpuTable({
         />
 
         {/* Navigation arrows */}
-        <NavArrows previous={previous?.slug || ""} next={next?.slug || ""} />
+        <NavArrows
+          previous={previous?.slug || ""}
+          next={next?.slug || ""}
+          searchQuery={searchQuery}
+        />
 
         {/* Wrapper for the data section of the table */}
         <div className="sm:grid sm:grid-cols-3 lg:h-[250px] sm:h-[300px]">

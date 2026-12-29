@@ -5,9 +5,14 @@ import Link from "next/link";
 interface NavArrowsProps {
   previous: string;
   next: string;
+  searchQuery: string | undefined;
 }
 
-export default function NavArrows({ previous, next }: NavArrowsProps) {
+export default function NavArrows({
+  previous,
+  next,
+  searchQuery,
+}: NavArrowsProps) {
   return (
     <div>
       {/* Previous arrow */}
@@ -25,7 +30,15 @@ export default function NavArrows({ previous, next }: NavArrowsProps) {
             sm:mr-1
           "
         >
-          <Link href={`/gpus/${previous}`}>◀</Link>
+          <Link
+            href={
+              searchQuery
+                ? `/gpus/${previous}?query=${encodeURIComponent(searchQuery)}`
+                : `/gpus/${previous}`
+            }
+          >
+            ◀
+          </Link>
         </div>
       )}
 
@@ -44,7 +57,15 @@ export default function NavArrows({ previous, next }: NavArrowsProps) {
             sm:ml-1
           "
         >
-          <Link href={`/gpus/${next}`}>▶</Link>
+          <Link
+            href={
+              searchQuery
+                ? `/gpus/${next}?query=${encodeURIComponent(searchQuery)}`
+                : `/gpus/${next}`
+            }
+          >
+            ▶
+          </Link>
         </div>
       )}
     </div>

@@ -23,6 +23,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const gpu = await getGpu(slug);
 
+  // Guards against non-existing objects
   if (gpu) {
     return {
       title: `${gpu.model} | GPU Manager`,
@@ -37,8 +38,12 @@ export async function generateMetadata({
 // Server component
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{
+    query?: string;
+  }>;
 }) {
   // Fetch the GPU from the database
   const { slug } = await params;
@@ -47,16 +52,37 @@ export default async function Page({
   // Handle invalid urls
   if (!gpu) notFound();
 
+  // Extract the query search term
+  const searchParamsPromise = await searchParams;
+  const query = searchParamsPromise?.query?.trim() || "";
+
   // Fetch all available graphics cards for the arrows navigation
-  const gpus = await getGpus();
+  let gpus = await getGpus();
+
+  // Filter the GPU list based if there is a search query available
+  if (query) {
+    gpus = gpus.filter((g) => {
+      return `${g.manufacturer} ${g.gpuline} ${g.model}`
+        .toLowerCase()
+        .includes(query.toLowerCase());
+    });
+  }
+
+  // Insert a slug value inside of each GPU object
   const mappedSlugs = mapSlugs(gpus);
 
   // Get the index position for the current graphics card
   const currentIndex = mappedSlugs.findIndex((g) => g.id === gpu.id);
 
   // Determine the previous and next cards, if available
-  const previous = mappedSlugs[currentIndex - 1] || null;
-  const next = mappedSlugs[currentIndex + 1] || null;
+  let previous = null;
+  let next = null;
+
+  // Guards against invalid index entries
+  if (currentIndex !== -1) {
+    previous = mappedSlugs[currentIndex - 1] || null;
+    next = mappedSlugs[currentIndex + 1] || null;
+  }
 
   // Add the manufacturer color scheme to the data table
   const gpuClass = getManufacturerColor(
@@ -73,11 +99,12 @@ export default async function Page({
           gpuClass={gpuClass}
           previous={previous}
           next={next}
+          searchQuery={query}
         />
       </section>
 
       <Link
-        href={"/gpus"}
+        href={query ? `/gpus?query=${encodeURIComponent(query)}` : "/gpus"}
         className="
           flex items-center justify-center
           w-[300px] h-[65px] sm:h-[50px]
