@@ -192,11 +192,6 @@ GPU Manager is the home for your favorite graphics card's specifications. Built 
 
 You can test the Github actions workflows locally by using the [act↗](https://github.com/nektos/act) tool.
 
-- E2E Playwright workflow
-  ```bash
-  act push -W ./.github/workflows/playwright.yml -s E2E_MONGODB_URI="<your_mongodb_test_uri>" --pull=false
-  ```
-
 - API Integration tests workflow
   ```bash
   act push -W ./.github/workflows/api-integration-tests.yml -s TEST_MONGODB_URI="<your_mongodb_test_uri>" --pull=false
