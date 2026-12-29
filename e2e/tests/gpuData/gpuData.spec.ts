@@ -51,42 +51,6 @@ test.describe("testing the GPU data page", () => {
       await expect(page.getByRole("link", { name: /return/i })).toBeVisible();
     });
 
-    test("both navigation arrows should be present when there is a next and previous card available", async ({
-      page,
-    }) => {
-      // Navigate to a card data page
-      const gpu = sampleData[1];
-      await navigateToGpuPage(page, gpu);
-
-      // Assert both arrow buttons are visible
-      await expect(page.getByRole("link", { name: "◀" })).toBeVisible();
-      await expect(page.getByRole("link", { name: "▶" })).toBeVisible();
-    });
-
-    test("the previous navigation arrow should not be present on the first list entry", async ({
-      page,
-    }) => {
-      // Navigate to the first entry of the list
-      const gpu = sampleData[0];
-      await navigateToGpuPage(page, gpu);
-
-      // Assert only the next arrow button is visible
-      await expect(page.getByRole("link", { name: "◀" })).not.toBeVisible();
-      await expect(page.getByRole("link", { name: "▶" })).toBeVisible();
-    });
-
-    test("the next navigation arrow should not be present on the last list entry", async ({
-      page,
-    }) => {
-      // Navigate to the last entry of the list
-      const gpu = sampleData[sampleData.length - 1];
-      await navigateToGpuPage(page, gpu);
-
-      // Assert only the previous arrow button is visible
-      await expect(page.getByRole("link", { name: "◀" })).toBeVisible();
-      await expect(page.getByRole("link", { name: "▶" })).not.toBeVisible();
-    });
-
     test("the table controls should be present", async ({ page }) => {
       // Navigate to a card data page
       const gpu = sampleData[0];

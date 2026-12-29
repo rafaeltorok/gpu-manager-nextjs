@@ -92,6 +92,31 @@ test.describe("testing the GPU list page", () => {
         page.getByRole("link", { name: "NVIDIA GeForce RTX 3060" }),
       ).toBeVisible();
     });
+
+    test("the return button should preserve any available search query params", async ({
+      page,
+    }) => {
+      // Access a data page with a present search param
+      await page.goto("/gpus/nvidia-geforce-rtx-3060?query=rtx");
+
+      // Confirm if the current page is the correct one
+      await expect(page).toHaveTitle(/nvidia geforce rtx 3060 | gpu manager/i);
+      await expect(
+        page
+          .locator("div")
+          .filter({ hasText: /nvidia geforce rtx 3060/i })
+          .first(),
+      ).toBeVisible();
+
+      // Click on the return button
+      await page.getByRole("link", { name: /return/i }).click();
+
+      // Assert the correct query param is present
+      await expect(page).toHaveURL((url) => {
+        const params = url.searchParams;
+        return params.has("query") && params.get("query") === "rtx";
+      });
+    });
   });
 
   test.describe("the cards counter", () => {
