@@ -20,6 +20,7 @@ interface GpuListProps {
   totalPages: number;
   isPending: boolean;
   navigate: (pageNumber: number) => void;
+  searchQuery: string | undefined;
 }
 
 export default function GpuList({
@@ -28,6 +29,7 @@ export default function GpuList({
   totalPages,
   isPending,
   navigate,
+  searchQuery,
 }: GpuListProps) {
   // Handles keyboard navigation
   useEffect(() => {
@@ -76,7 +78,11 @@ export default function GpuList({
       {paginatedGpus.map((gpu) => (
         <Link
           key={gpu.id}
-          href={`/gpus/${gpu.slug}`}
+          href={
+            searchQuery
+              ? `/gpus/${gpu.slug}?query=${encodeURIComponent(searchQuery)}`
+              : `/gpus/${gpu.slug}`
+          }
           className={`
             mx-auto
             font-bold
